@@ -1,7 +1,16 @@
 name: Scala Steward
 
-# Daily check for Scala / sbt / library updates. Opens PRs with the
-# bumped versions; CI then validates them on the JDK 17 / 21 matrix.
+# Daily check for Scala / sbt / library updates. Opens PRs with the bumped versions.
+#
+# It does NOT follow that CI validates them, which this comment used to claim. With
+# no SCALA_STEWARD_TOKEN set, Steward opens its PRs as `github-actions[bot]`, and the
+# repository's approval policy is `first_time_contributors`; the bot has no history,
+# so each `pull_request` run is created and then parked at `action_required`. PR #47
+# sat that way from 2026-11-30. Set the token and the PRs come from a real account,
+# which the policy does not gate -- the `noaidi` repository works exactly that way.
+#
+# Until then CI can be run on a Steward branch from the Actions tab (ci.yml now has
+# workflow_dispatch), or the parked run can be approved, which is a person's call.
 #
 # Manual trigger via the Actions tab is also available (workflow_dispatch).
 
@@ -26,13 +35,54 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Two steps rather than one `if:`, because the `secrets` context is NOT available
+      # in a step-level `if:` -- only in `env:`, `with:` and a few other places. Written
+      # as a condition on the secret directly, this note would not have evaluated the
+      # way it reads.
+      - name: Is a PAT configured?
+        id: tok
+        env:
+          PAT: ${{ secrets.SCALA_STEWARD_TOKEN }}
+        run: |
+          set -uo pipefail
+          if [ -n "${PAT:-}" ]; then
+            echo "has_pat=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_pat=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Said on every run, because the consequence is invisible otherwise: the PRs
+      # appear, look normal, and simply never acquire a check.
+      - name: Note that Steward's PRs will not get checks
+        if: steps.tok.outputs.has_pat != 'true'
+        run: |
+          {
+            echo "### Steward is running on GITHUB_TOKEN"
+            echo
+            echo "No \`SCALA_STEWARD_TOKEN\` is set, so these pull requests are authored by"
+            echo "\`github-actions[bot]\`. This repository's approval policy is"
+            echo "\`first_time_contributors\`, and the bot has no contribution history, so each"
+            echo "PR's CI run is parked at \`action_required\` rather than running."
+            echo
+            echo "Either of these fixes it:"
+            echo
+            echo "1. Set \`SCALA_STEWARD_TOKEN\`. The PRs then come from a real account, which"
+            echo "   the policy does not gate. (\`noaidi\` is wired this way.)"
+            echo "2. Run CI on the branch from the Actions tab, or approve the parked run."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning title=Steward PRs will have no checks::no SCALA_STEWARD_TOKEN -- CI runs park at action_required under the first_time_contributors policy"
+
       - name: Run Scala Steward
         uses: scala-steward-org/scala-steward-action@v2
         with:
           # GitHub PAT with repo scope. Set this in
           # Settings -> Secrets and variables -> Actions.
-          # If unset, the action falls back to GITHUB_TOKEN
-          # (which can read but cannot open cross-repo PRs).
+          #
+          # Unset here, so this falls back to GITHUB_TOKEN. That token CAN open PRs in
+          # this repository -- "Allow GitHub Actions to create and approve pull
+          # requests" is on, and Steward's PRs do appear -- so the old note saying it
+          # "cannot open cross-repo PRs" described the wrong limitation. The real cost
+          # is the one above: those PRs get no checks.
           github-token: ${{ secrets.SCALA_STEWARD_TOKEN || secrets.GITHUB_TOKEN }}
           author-email: scala-steward@oluies.github.io
           author-name: Scala Steward
