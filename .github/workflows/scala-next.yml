@@ -17,6 +17,9 @@ permissions:
 jobs:
   canary:
     runs-on: ubuntu-latest
+    # Three build attempts plus the back-off sleeps between them, with room
+    # to spare; anything past that is stuck, not slow.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
 
@@ -32,8 +35,16 @@ jobs:
 
       - name: Resolve latest Scala Next release
         id: next
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION=$(curl -sf 'https://api.github.com/repos/scala/scala3/releases?per_page=30' |
+          # Unauthenticated api.github.com is rate limited per source IP, and
+          # the runner's IP is shared with every other job on the fleet. Send
+          # the job token so this lookup cannot 403 on someone else's traffic.
+          VERSION=$(curl -sS --fail-with-body --retry 5 --retry-all-errors \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            'https://api.github.com/repos/scala/scala3/releases?per_page=30' |
             jq -r '[.[] | select(.prerelease | not) | .tag_name | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))]
                    | max_by(split(".") | map(tonumber))')
           test -n "$VERSION" && test "$VERSION" != "null"
@@ -41,4 +52,36 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Compile + test on Scala Next
-        run: sbt "++ ${{ steps.next.outputs.version }}!; Test/compile; testFull"
+        env:
+          VERSION: ${{ steps.next.outputs.version }}
+          # Maven Central rate limits the shared Actions egress, and on CI
+          # coursier gives a 429 little room: it waits at most
+          # COURSIER_MAX_THROTTLE_WAIT (5 min on CI) per download, and ignores
+          # a Retry-After longer than COURSIER_MAX_HTTP_RETRY_AFTER (1 min on
+          # CI) instead of honouring it. That is how run 49436645341 died --
+          # "Error downloading org.scala-lang:scala3-library_3:3.10.1 ...
+          # retryable HTTP error ... (HTTP 429)" -- with nothing wrong on the
+          # Scala side. Widen both; they are inert on a coursier that predates
+          # them. https://get-coursier.io/docs/other-retries
+          COURSIER_MAX_THROTTLE_WAIT: "15 min"
+          COURSIER_MAX_HTTP_RETRY_AFTER: "5 min"
+        run: |
+          set -uo pipefail
+          log="$RUNNER_TEMP/sbt-next.log"
+          for attempt in 1 2 3; do
+            if sbt "++ $VERSION!; Test/compile; testFull" 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            # Only a download is worth another go. A compile or test failure is
+            # the signal this canary exists to raise, so stop on the first one
+            # rather than burying it under two more runs of the same errors.
+            if ! grep -qE 'Error downloading|HTTP 429|ResolveException' "$log"; then
+              echo "::error::Scala $VERSION build failed -- looks like a real incompatibility, not a download problem"
+              exit 1
+            fi
+            echo "::warning::Attempt $attempt could not download dependencies (Maven Central rate limiting?)"
+            [ "$attempt" = 3 ] && break
+            sleep $((attempt * 120))
+          done
+          echo "::error::Could not download dependencies for Scala $VERSION in 3 attempts; Maven Central is throttling this runner"
+          exit 1
