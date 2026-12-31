@@ -9,13 +9,14 @@
 A standalone DocBook volume in `../ScalaBook`, written in Swedish, translated to
 English and Ukrainian with po4a, and built as one EPUB 3 per language for Kindle.
 It reuses the RustLand volume's layout and scripts. Blood listings are pulled from
-the tested code of feature `001-blood-port` and checked on every build.
+tested code and checked on every build: feature `001-blood-port` for the four ported
+packages, feature `003-blood-chapter-code` for chapters with no Scala original.
 
 ## Technical Context
 
 **Language/Version**: DocBook 5.2 XML (the RustLand root still says 5.0; this volume starts at 5.2), Python 3 standard library for scripts, Bash for build scripts.
 
-**Primary Dependencies**: `xmllint`, `xsltproc`, `docbook-xsl-ns` including its `epub3` stylesheets, `po4a` (all installed). To install: `epubcheck`, Kindle Previewer. Translation uses the existing `scripts/translate.py` (Anthropic Batch API or local Ollama).
+**Primary Dependencies**: `xmllint`, `xsltproc`, `docbook-xsl-ns` including its `epub3` stylesheets, `po4a` (all installed). To install: `epubcheck`, Kindle Previewer. Translation uses the existing `scripts/translate.py` (Anthropic Batch API or local Ollama), which first needs to be able to read `po-blood/` (T017a).
 
 **Storage**: files; translation catalogues in `po-blood/`.
 

@@ -81,7 +81,7 @@ description: "Task list for the BloodLand book volume"
 
 ## Status after the spike (2026-12-31)
 
-- Done in `../ScalaBook-bloodland` (a git worktree of ScalaBook on the new local branch `bloodland`, cut from `docbook-5.2`, commits `ac792b4`, `9cf37d5`, `a4e233d`, `HEAD` of `bloodland`, not pushed): T001, T004, T005, T006, T007, T007a, T008 and T009. T005a is open.
+- Done in `../ScalaBook-bloodland` (a git worktree of ScalaBook on the new local branch `bloodland`, cut from `docbook-5.2`, commits `ac792b4`, `9cf37d5`, `a4e233d`, `80a7156` (the build runs the listing gate first; the gate runs `blood check` and `blood test`), not pushed): T001, T004, T005, T006, T007, T007a, T008 and T009. T005a is open.
 - T009 done: the Swedish EPUB passes epubcheck 5.4.0 (EPUB 3.4 rules) with no errors or warnings. The build script now runs epubcheck itself. The package lists the three authors in order, each with `file-as`, language `sv`, and a UUID of its own (T007a).
 - T003: epubcheck 5.4.0 is installed with Homebrew. Kindle Previewer is not.
 - T010 (Kindle Previewer) is not done.
@@ -94,7 +94,7 @@ description: "Task list for the BloodLand book volume"
 
 - Feature 001 US1 → Setup and Foundational here → US1 → T011 → US2 → US3 → US4.
 - T011 also unblocks feature 003 (code for chapters with no Scala original). Each such chapter in T013 waits for its code unit in 003 to be green.
-- T002a (how the Ukrainian edition is distributed) comes before the Ukrainian half of US3 and US4: T017–T019 for `uk`, T021, and `uk` in T022–T024. What each answer adds: outside KDP, a check of that store's requirements; a paperback, a print PDF through the FOP chain with a Cyrillic font, for which no task exists yet; waiting, no Ukrainian translation for now.
+- The Ukrainian edition is translated, built and validated like the English one whatever T002a (how it is distributed) turns out to be; T002a does not block T017–T024. It decides only what comes after the validated file: a store other than KDP means checking that store's requirements; a paperback means a print PDF through the FOP chain with a Cyrillic font, for which no task exists yet. T002a must be answered before anything Ukrainian is published.
 - US3 starts only when the Swedish text is stable; a later Swedish edit returns messages to untranslated.
 - Tasks needing a person: T002a (Ukrainian distribution), T001 (branch), T003 (install), T010 and T024 (looking at a device), T011 (chapter list), T018 (translation backend), T021 (Ukrainian review), and all publishing.
 

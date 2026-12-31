@@ -28,8 +28,8 @@ Looked at on 2026-12-31 in `../ScalaBook` (branch `docbook-5.2`): `RUSTLAND_PLAN
 
 ### R4. Translation
 
-- **Decision**: po4a over the flattened Swedish XML into `po-blood/`, languages `en` and `uk` only. Translate with `scripts/translate.py`, then `po-restore-code.py --apply`, then review.
-- **Note**: po4a extracts `programlisting` content as messages marked `no-wrap`; code must be copied unchanged, which the restore script enforces.
+- **Decision**: po4a over the flattened Swedish XML into `po-blood/`, languages `en` and `uk` only. Translate with `scripts/translate.py` once it can read `po-blood/` (T017a), then `po-restore-code.py --apply`, then review.
+- **Note**: po4a extracts `programlisting` content as messages marked `no-wrap`; code must be copied unchanged. The restore script repairs most drift but leaves string literals alone, so identity is enforced by comparing the listings in the translated XML with the Swedish ones (T019).
 - **Open**: which backend. The cloud backend sends the book text to an API and needs a key; Ollama runs locally. The authors choose.
 - **Open**: compiler output in `<screen>` stays English in all editions (spec edge case); this also answers `RUSTLAND_PLAN.md` open question 2 for this volume.
 

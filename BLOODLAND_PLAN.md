@@ -34,7 +34,7 @@
 
 ## Phase 5: English and Ukrainian
 
-- po4a into `po-blood/{en,uk}.po` with the existing `translate.py` and glossary, extended with Blood terms. `po-restore-code.py` keeps code listings identical across languages.
+- po4a into `po-blood/{en,uk}.po`, with Blood terms in the volume's own `po-blood/glossary.md`. `translate.py` cannot read `po-blood/` yet and needs a catalogue-directory option first (T017a). A check that every listing in the translated XML is byte-identical to the Swedish one keeps code the same across languages (T019); `po-restore-code.py` repairs most drift but does not enforce identity.
 
 ## Phase 6: Kindle
 

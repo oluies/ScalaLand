@@ -10,10 +10,11 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
-Feature 001 ports four Scala 3 packages. The book needs more than that: chapters on
-getting started, basics, ownership, failures, services, collections and tests have
-no Scala 3 sibling package to port from. Their Blood code is written for the book,
-in the same world of avatars, races and professions.
+Feature 001 ports four Scala 3 packages. The book needs more than that: some chapters
+have no Scala 3 sibling package to port from, and need Blood code written for the
+book, in the same world of avatars, races and professions. Which chapters those are
+follows from the chapter list; the current proposal names basics, collections and
+tests.
 
 ### User Story 1 - A chapter that Scala has no package for can quote tested code (Priority: P1)
 
@@ -50,29 +51,13 @@ it serves and says it has no Scala counterpart.
 
 ---
 
-### User Story 3 - Examples of what the compiler refuses are checked too (Priority: P3)
-
-Chapters on ownership and failures need listings that do not compile, with the
-diagnostic the compiler gives. Those are kept where a check can confirm the
-diagnostic still holds for the pinned Blood version.
-
-**Why this priority**: it depends on the `rejected` listing check, which is not
-built (feature 002, task T005a).
-
-**Independent Test**: each rejected example is refused with the diagnostic code
-recorded beside it.
-
-**Acceptance Scenarios**:
-
-1. **Given** a rejected example and its recorded diagnostic, **When** the check runs, **Then** the compiler refuses it with that diagnostic, and the check fails if it compiles or is refused for another reason.
-
 ### Edge Cases
 
 - A chapter's example fits naturally in one of the four ported packages: it still goes in the new directory. The ported directories mirror their Scala packages file for file and nothing is added to them.
 - The same helper is needed by two chapters: it is written once, in the first chapter's namespace, and used from there.
 - A Blood release changes syntax: this code follows the same pin and upgrade route as feature 001.
 - The chapter list changes after code is written: code for a dropped chapter is removed, not left untested or unquoted.
-- A rejected example cannot live in a compiled file: it is kept in a form the check can compile on its own.
+- An example the compiler must refuse is not part of this feature. It is written in the chapter itself and checked by the book's listing gate (feature 002, `contracts/listing-marker.md` and task T005a).
 
 ## Requirements *(mandatory)*
 
@@ -83,7 +68,7 @@ recorded beside it.
 - **FR-003**: The code MUST use the world and the names of ScalaLand (avatar, race, profession, stats, dice, magical items) and MAY use the ported types, so examples build on what the reader has seen.
 - **FR-004**: Every public function MUST be exercised by at least one Blood test, and every behaviour a chapter's prose claims MUST have a test that would fail if the claim were false.
 - **FR-005**: Code lines MUST fit the listing width set for the book (72 columns unless feature 002 changes it).
-- **FR-006**: Examples the compiler refuses MUST be kept with the expected diagnostic code and checked, once that check exists.
+- **FR-006**: Examples the compiler refuses are out of scope here: they belong to feature 002, inline in the chapter, checked by its listing gate.
 - **FR-007**: The README MUST list each new namespace, the chapter it serves, and that it has no Scala counterpart.
 - **FR-008**: The existing Blood CI job MUST cover the new code without change to its definition.
 - **FR-009**: Feature 001's scope and success criteria (four packages, 19 tests, one Blood file per Scala file) MUST stay as they are.
@@ -93,21 +78,19 @@ recorded beside it.
 
 - **Chapter code unit**: a directory and namespace serving one chapter; its files, tests, and the listings the chapter draws from it.
 - **Claim**: a statement in a chapter's prose about what code does, tied to the test that backs it.
-- **Rejected example**: a snippet that must not compile, with its expected diagnostic.
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
-- **SC-001**: Every chapter in the agreed list has either a ported package (feature 001) or a code unit from this feature; none has neither.
+- **SC-001**: Every Blood listing in the book that is meant to compile resolves to code from feature 001 or from this feature. A chapter with no new Blood code needs no code unit.
 - **SC-002**: 100% of public functions in the new code are called from at least one test.
-- **SC-003**: 100% of Blood listings in the book resolve to tested code in `blood/`.
+- **SC-003**: Every chapter that needs Blood code beyond the four ported packages has a code unit whose tests pass.
 - **SC-004**: Feature 001's test count is unchanged at 19, and its four directories have the same files as before.
 - **SC-005**: All Blood tests together still run in under one minute.
 
 ## Assumptions
 
-- The chapter list is decided in feature 002 (task T011). Until then this spec has no plan and no tasks, since the list determines both. The proposal in `../ScalaBook-bloodland/BLOODLAND_PLAN.md` suggests code for basics, ownership, failures, services, collections and tests.
+- The chapter list is decided in feature 002 (task T011). Until then this spec has no plan and no tasks, since the list determines both. The proposal in `../ScalaBook-bloodland/BLOODLAND_PLAN.md` says three chapters need Blood code that is not in the four packages: basics, collections and tests. Its ownership, failures and services chapters are new prose over the ported code.
 - Naming (FR-010) is the authors' call; the default stated there applies if they do not decide.
-- The `rejected` check is built in feature 002 (T005a); User Story 3 waits for it.
 - Blood version and upgrade route are those of feature 001.
