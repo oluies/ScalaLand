@@ -25,5 +25,5 @@ Everything here was compiled and run with Blood 0.0.28 on 2026-12-31.
 
 ## Open
 
-- Listings that must not compile belong to feature 002. Its `rejected` check is built, and the ownership chapter has three: `cannot_mutate_immutable_borrow` (writing through a read borrow), `convention_mismatch` (leaving out `mut` at the call) and `use_after_move`.
+- Listings that must not compile belong to feature 002. Its `rejected` check is built. The chapter on own types has one (`type_mismatch`), and the ownership chapter has three: `cannot_mutate_immutable_borrow` (writing through a read borrow), `convention_mismatch` (leaving out `mut` at the call) and `use_after_move`.
 - A default layer does reach `main` without `provide`: run in a scratch program on 2026-12-31 (`service Greeter default Greeter.Plain`, `main` with `needs { Greeter }`, output `hi Bilbo`).
