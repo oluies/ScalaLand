@@ -1,0 +1,32 @@
+namespace scalaland.testing
+
+test "a test chooses the dice" {
+    provide { scalaland.enums.DieRoll.Fixed } {
+        assert blow(5, 2) == 6
+    }
+    provide { scalaland.enums.DieRoll.Six } {
+        assert blow(5, 2) == 9
+    }
+}
+
+test "real dice stay within their range" {
+    provide { scalaland.enums.DieRoll.Live, std.sys.Random.Live } {
+        let roll = scalaland.enums.DieRoll.roll(2)
+        assert roll >= 2 && roll <= 12
+    }
+}
+
+test "heavy armour stops a weak attacker" (seed: u64) {
+    let strength = (seed % 8).to_i64()
+    provide { scalaland.enums.DieRoll.Fixed } {
+        assert blow(strength, 20) == 0
+    }
+}
+
+test "a blow never does negative damage" (seed: u64, mut t: std.Tape) {
+    let strength = t.pick(20).to_i64()
+    let armour = t.pick(40).to_i64()
+    provide { scalaland.enums.DieRoll.Fixed } {
+        assert blow(strength, armour) >= 0
+    }
+}

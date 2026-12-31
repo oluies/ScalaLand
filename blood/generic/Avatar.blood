@@ -1,0 +1,19 @@
+namespace scalaland.generic
+
+/// Scala: `case class Avatar`.
+pub struct Avatar { name: str, strength: i64, hitpoints: i64 }
+
+/// Scala: `given Attackable[Avatar]`.
+impl Attackable for Avatar {
+    fn hp(a: Avatar) -> i64 { a.hitpoints }
+    fn damaged(a: Avatar, damage: i64) -> Avatar {
+        let hitpoints = std.num.max(a.hitpoints - damage, 0)
+        Avatar { hitpoints, ..a.clone() }
+    }
+}
+
+/// Scala: `extension (attacker: Avatar)` with
+/// `def attack[Target](target: Target)(using A: Attackable[Target])`.
+pub fn Avatar.attack<T: Attackable>(attacker: Avatar, target: T) -> T {
+    target.damaged(attacker.strength)
+}

@@ -1,0 +1,31 @@
+namespace scalaland.generic
+
+// Scala: AvatarSmokeTest.
+
+test "Avatar attacks Avatar via typeclass" {
+    let attacker = Avatar { name: "Bilbo", strength: 5, hitpoints: 10 }
+    let target = Avatar { name: "Goblin", strength: 1, hitpoints: 8 }
+    let damaged = attacker.attack(target)
+    assert damaged.hitpoints == 3
+    assert damaged.name == "Goblin"
+}
+
+test "Avatar attacks bare Int via the Int Attackable instance" {
+    let attacker = Avatar { name: "Bilbo", strength: 7, hitpoints: 10 }
+    let rock: i64 = 100
+    let cracked = attacker.attack(rock)
+    assert cracked == 93
+}
+
+test "summon retrieves the typeclass instance directly" {
+    // Scala: `summon[Attackable[Int]].damaged(10, 3)`.
+    let n: i64 = 10
+    assert Attackable.damaged(n, 3) == 7
+}
+
+test "Ability.perform returns Int for Climb, Boolean for Fly" {
+    let climbResult = Ability.Climb.perform(5)
+    let flyResult = Ability.Fly.perform(5)
+    assert climbResult == AbilityResult.Number(10)
+    assert flyResult == AbilityResult.Flag(false)
+}

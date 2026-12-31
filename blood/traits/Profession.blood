@@ -1,0 +1,23 @@
+namespace scalaland.traits
+
+/// Scala: `sealed trait Profession(val professionName: String,
+/// val damageMultiplier: Int)` with one class for each profession.
+// GAP: trait parameters, as for `Race`.
+@derive(Copy, Eq, Show, std.Variants)
+pub enum Profession { Warrior, Wizard, Thief }
+
+pub fn Profession.professionName(p: Profession) -> str {
+    match p {
+        .Warrior => "Warrior",
+        .Wizard => "Wizard",
+        .Thief => "Thief",
+    }
+}
+
+pub fn Profession.damageMultiplier(p: Profession) -> i64 {
+    match p {
+        .Warrior => 2,
+        .Wizard => 1,
+        .Thief => 1,
+    }
+}

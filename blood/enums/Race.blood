@@ -1,0 +1,20 @@
+namespace scalaland.enums
+
+/// Scala: `enum Race`.
+@derive(Copy, Eq, Show)
+pub enum Race { Elf, Dwarf }
+
+pub fn Race.generateFeatures(r: Race) -> CreatureFeatureSet
+    needs { DieRoll }
+{
+    let (s, w, c) = match r {
+        .Elf => (DieRoll.roll(2), DieRoll.roll(4), DieRoll.roll(4)),
+        .Dwarf => (DieRoll.roll(4), DieRoll.roll(3), DieRoll.roll(2)),
+    }
+    CreatureFeatureSet {
+        strength: s,
+        wisdom: w,
+        charisma: c,
+        hitpoints: s * 2,
+    }
+}

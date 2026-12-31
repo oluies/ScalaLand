@@ -1,0 +1,34 @@
+namespace scalaland.traits
+
+// Scala: AvatarSmokeTest.
+
+test "Composition pulls trait parameters into one Avatar" {
+    let a = Avatar.new("Bilbo", .Elf, .Warrior)
+    assert a.name == "Bilbo"
+    assert a.race.raceName() == "Elf"
+    assert a.profession.professionName() == "Warrior"
+    assert a.stats() == Stats.forElf()
+    assert a.profession.damageMultiplier() == 2
+}
+
+test "Different race/profession combos yield independent Avatars" {
+    let a = Avatar.new("Gimli", .Dwarf, .Wizard)
+    assert a.race.raceName() == "Dwarf"
+    assert a.stats().strength == 4
+    assert a.profession.damageMultiplier() == 1
+}
+
+test "attackDamage uses Profession.damageMultiplier" {
+    let attacker = Avatar.new("A", .Dwarf, .Warrior)
+    let target = Avatar.new("T", .Elf, .Wizard)
+    assert attacker.attackDamage(target) == (4 - 2) * 2
+}
+
+test "Sealed Race + Profession enable exhaustive analysis" {
+    // A `match` on `Race` that misses a case is refused with
+    // `non_exhaustive_match`. Here both races are exercised.
+    let names: Vec<str> = []
+    for r in Race.values() { names.push(r.raceName()) }
+    assert names.len() == 2
+    assert names.contains("Elf") && names.contains("Dwarf")
+}

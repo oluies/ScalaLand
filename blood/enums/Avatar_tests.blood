@@ -1,0 +1,73 @@
+namespace scalaland.enums
+
+// Scala: AvatarSmokeTest.
+// Every test provides loaded dice, so the outcome never varies.
+
+test "Avatar factory produces fresh stats per race" {
+    provide { DieRoll.Fixed } {
+        let a = Avatar.new("Bilbo", .Elf, .Thief)
+        assert a.name == "Bilbo"
+        assert a.race == Race.Elf
+        assert a.profession == Profession.Thief
+        assert a.hitpoints() > 0
+    }
+}
+
+test "withStrength returns a new instance (immutability)" {
+    provide { DieRoll.Fixed } {
+        let a = Avatar.new("Gimli", .Dwarf, .Warrior)
+        let b = a.withStrength(99)
+        assert b.strength() == 99
+        // Scala: `assert(a ne b)`. Blood has no reference identity,
+        // so the test checks that `a` is unchanged.
+        assert a.strength() == 12
+    }
+}
+
+test "withHitpoints to 0 fails with Death" {
+    provide { DieRoll.Fixed } {
+        let a = Avatar.new("Doomed", .Elf, .Wizard)
+        let msg = try {
+            a.withHitpoints(0)?
+            ""
+        } catch {
+            Death { msg } => msg
+        }
+        assert msg == "Doomed died!"
+    }
+}
+
+test "Magical items add to the relevant CreatureFeature" {
+    provide { DieRoll.Fixed } {
+        let sword: Map<CreatureFeature, i64> = Map.new()
+        sword.insert(.Strength, 2)
+        let hat: Map<CreatureFeature, i64> = Map.new()
+        hat.insert(.Wisdom, 1)
+        let a = Avatar.new("Loaded", .Elf, .Thief)
+            .addItem(move MagicalItem {
+                description: "Sword",
+                modifiers: move sword,
+            })
+            .addItem(move MagicalItem {
+                description: "WiseHat",
+                modifiers: move hat,
+            })
+        assert a.strength() - a.features.strength == 2
+        assert a.wisdom() - a.features.wisdom == 1
+    }
+}
+
+test "Profession.climb is exhaustive (compile-time guarantee)" {
+    provide { DieRoll.Fixed } {
+        for p in Profession.values() {
+            assert p.climb(10) >= 0
+        }
+    }
+}
+
+test "Wizard can magicAttack, Warrior cannot" {
+    provide { DieRoll.Fixed } {
+        assert Profession.Wizard.magicAttack(10, 0) > 0
+        assert Profession.Warrior.magicAttack(10, 0) == 0
+    }
+}

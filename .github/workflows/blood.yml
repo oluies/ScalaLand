@@ -1,0 +1,53 @@
+name: Blood
+
+# The Blood port under blood/ has its own job, so a change there cannot turn the
+# Scala job red and the other way round. The Scala workflows are not touched.
+on:
+  push:
+    branches: [master]
+    paths: ["blood/**", ".github/workflows/blood.yml"]
+  pull_request:
+    branches: [master]
+    paths: ["blood/**", ".github/workflows/blood.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Keep in step with `toolchain` in blood/package.blood. Blood is pre-alpha and
+  # breaks between releases, so the version changes on purpose, never by itself.
+  BLOOD_VERSION: "0.0.28"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: blood
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the workflow and the package pin the same version
+        run: |
+          grep -q "toolchain: \"$BLOOD_VERSION\"" package.blood
+
+      # The installer is taken from the release tag, and it checks the archive
+      # against the release's SHA256SUMS.txt before unpacking it.
+      - name: Install Blood
+        run: |
+          curl -fsSL --proto '=https' --tlsv1.2 \
+            "https://raw.githubusercontent.com/anomalyco/blood/v${BLOOD_VERSION}/tools/install/install.sh" \
+            -o "$RUNNER_TEMP/install.sh"
+          sh "$RUNNER_TEMP/install.sh" --version "$BLOOD_VERSION"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+
+      - run: blood --version
+      - run: blood check
+      - run: blood lint
+      - run: blood test

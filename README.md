@@ -165,6 +165,95 @@ idioms against their Scala 2 originals:
 The legacy chapters and the `_scala3_*` siblings are intended to be
 read **side by side** — the contrast is the lesson.
 
+## Blood
+
+The four Scala 3 sibling packages are also written in
+[Blood](https://github.com/anomalyco/blood), under `blood/`, file for file
+and test for test, so a Scala file and a Blood file can be read side by
+side. Beside them is code written for the book, described further down. Blood is pre-alpha; the code is checked against version 0.0.28,
+pinned in `blood/package.blood`.
+
+| Scala 3 package | Blood namespace | Directory |
+|---|---|---|
+| `scalaland_scala3_enum` | `scalaland.enums` | `blood/enums/` |
+| `scalaland_scala3_trait` | `scalaland.traits` | `blood/traits/` |
+| `scalaland_scala3_func` | `scalaland.func` | `blood/func/` |
+| `scalaland_scala3_generic` | `scalaland.generic` | `blood/generic/` |
+
+`enum` and `trait` are keywords in Blood, so those two namespaces are plural.
+
+From the ported enum package, Scala first:
+
+```scala
+enum Profession:
+  case Thief, Warrior, Wizard
+
+  def magicAttack(myWisdom: Int, foeWisdom: Int): Int = this match
+    case Wizard => ((myWisdom - foeWisdom) / 2 + DieRoll.roll(2)).max(0)
+    case Thief | Warrior => 0
+```
+
+```rust
+@derive(Copy, Eq, Show, std.Variants)
+pub enum Profession { Thief, Warrior, Wizard }
+
+pub fn Profession.magicAttack(
+    p: Profession,
+    myWisdom: i64,
+    foeWisdom: i64,
+) -> i64 needs { DieRoll } {
+    let diff = myWisdom - foeWisdom
+    match p {
+        .Wizard => std.num.max(diff / 2 + DieRoll.roll(2), 0),
+        .Thief | .Warrior => 0,
+    }
+}
+```
+
+The match is exhaustive in both. The difference is `needs { DieRoll }`:
+rolling dice is hidden in the Scala method and named in the Blood
+signature, which lets a test swap in loaded dice.
+
+Five more namespaces hold code written for the book, for chapters that have no
+Scala 3 package to port from. They have no Scala counterpart and follow Blood's
+own naming (snake_case):
+
+| Blood namespace | Directory | Book chapter |
+|---|---|---|
+| `scalaland.intro` | `blood/intro/` | 1, getting started |
+| `scalaland.basics` | `blood/basics/` | 2, basics |
+| `scalaland.ownership` | `blood/ownership/` | 3, ownership and parameters |
+| `scalaland.collections` | `blood/collections/` | 9, collections and closures |
+| `scalaland.testing` | `blood/testing/` | 10, tests |
+
+To run the Blood tests (19 mirror the ScalaTest cases of the ported packages; the
+rest test the book's own code), install Blood (see
+[`specs/001-blood-port/quickstart.md`](specs/001-blood-port/quickstart.md))
+and:
+
+```bash
+cd blood && blood test
+```
+
+### What did not translate
+
+Each of these is marked `// GAP:` where it occurs in the Blood code.
+
+| Scala 3 | Where | In Blood |
+|---|---|---|
+| Trait parameters, and classes extending a sealed trait | `traits/Race.blood`, `traits/Profession.blood` | An enum, with the parameters as functions that match on it |
+| Opaque type aliases | `func/OpaqueTypes.blood` | Structs with one field; a refined alias is not a distinct type |
+| Operators on your own types (`+`, `-`) | `func/OpaqueTypes.blood` | Named functions, `plus` and `minus` |
+| Match types | `generic/Ability.blood` | An enum of the possible results, decided at run time |
+| `inline` with `inline match` | `generic/Ability.blood` | An ordinary function |
+| Testing that a `require` refuses | `enums/DieRoll.blood` | Not tested; observing a trap needs the FFI capability |
+
+Other things read differently without being missing: a thrown exception is
+a declared failure (`fails { Death }`), a `given` is a service with a default
+layer that tests select with `provide`, `copy(...)` on a borrowed value is
+`..a.clone()`, and function names in the four ported packages keep their Scala
+spelling although Blood's own convention is snake_case.
+
 ## Companion book
 
 The book itself lives at https://github.com/oluies/ScalaBook in DocBook

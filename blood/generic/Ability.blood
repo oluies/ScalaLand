@@ -1,0 +1,26 @@
+namespace scalaland.generic
+
+/// Scala: `enum Ability`.
+@derive(Copy, Eq, Show)
+pub enum Ability { Climb, Swim, Fly }
+
+/// Scala: the match type `AbilityResult[A <: Ability]`, which is `Int`
+/// for `Climb` and `Swim` and `Boolean` for `Fly`.
+// GAP: match types. In Scala the result type of `perform` is computed
+// by the compiler from the ability. Blood has no type that depends on a
+// value, so the two possible results are the cases of an enum and the
+// caller finds out which one it got when the program runs.
+@derive(Copy, Eq, Show)
+pub enum AbilityResult { Number(i64), Flag(bool) }
+
+/// Scala: `inline def perform[A <: Ability](strength: Int)`
+/// `(inline a: A)`,
+/// returning `AbilityResult[A]`.
+// GAP: `inline` with `inline match`. This is an ordinary function.
+pub fn Ability.perform(a: Ability, strength: i64) -> AbilityResult {
+    match a {
+        .Climb => .Number(strength * 2),
+        .Swim => .Number(strength),
+        .Fly => .Flag(false),
+    }
+}

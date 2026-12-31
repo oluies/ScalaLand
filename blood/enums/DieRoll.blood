@@ -1,0 +1,39 @@
+namespace scalaland.enums
+
+/// Scala: `object DieRoll`, which calls `math.random()` in secret.
+/// In Blood, randomness comes from outside the program, so it is a
+/// service: a caller asks for it with `needs { DieRoll }`, and a test
+/// can replace it.
+pub service DieRoll default DieRoll.Live {
+    fn sum(noDice: i64) -> i64;
+}
+
+/// Real dice: each die is 1 to 6, from the operating system's random
+/// source. `std.rand.below` can fail if the system has no randomness
+/// to give; the die then shows 1.
+pub layer DieRoll.Live: DieRoll needs { std.sys.Random } {
+    fn sum(noDice: i64) -> i64 {
+        let total: i64 = 0
+        for _ in 0..noDice {
+            total += (std.rand.below(6) ?? 0).to_i64() + 1
+        }
+        total
+    }
+}
+
+/// Loaded dice for tests: every die shows 3.
+pub layer DieRoll.Fixed: DieRoll {
+    fn sum(noDice: i64) -> i64 { noDice * 3 }
+}
+
+/// Scala: `DieRoll.roll(noDice)` with `require(noDice > 0, ...)`.
+/// `requires` is not allowed on a service operation, so the check
+/// sits in this function.
+// GAP: a test cannot observe a broken `requires` without the FFI
+// capability, so `DieRoll.roll(0)` is not tested.
+pub fn DieRoll.roll(noDice: i64) -> i64
+    needs { DieRoll }
+    requires noDice > 0
+{
+    DieRoll.sum(noDice)
+}

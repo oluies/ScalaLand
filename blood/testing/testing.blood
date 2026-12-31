@@ -1,0 +1,15 @@
+namespace scalaland.testing
+
+/// The damage of one blow: strength plus one die, less the armour,
+/// and never below zero.
+pub fn blow(strength: i64, armour: i64) -> i64
+    needs { scalaland.enums.DieRoll }
+{
+    let roll = scalaland.enums.DieRoll.roll(1)
+    std.num.max(strength + roll - armour, 0)
+}
+
+/// Loaded dice of the test's own: every die shows 6.
+pub layer scalaland.enums.DieRoll.Six: scalaland.enums.DieRoll {
+    fn sum(noDice: i64) -> i64 { noDice * 6 }
+}

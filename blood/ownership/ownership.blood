@@ -1,0 +1,26 @@
+namespace scalaland.ownership
+
+/// An adventurer with a name, which is why the struct cannot be copied
+/// bit for bit: text has one owner.
+pub struct Adventurer { name: str, hitpoints: i64 }
+
+/// A bare parameter is a read borrow. The caller keeps the value.
+pub fn describe(a: Adventurer) -> str {
+    "${a.name} has ${a.hitpoints} hitpoints"
+}
+
+/// `mut` borrows the value for writing. The change is the caller's too.
+pub fn heal(mut a: Adventurer, amount: i64) {
+    a.hitpoints += amount
+}
+
+/// `move` takes the value over. The caller cannot use it afterwards.
+pub fn retire(move a: Adventurer) -> str {
+    let name = a.name
+    "$name has retired"
+}
+
+/// To give back a changed value and leave the original alone, clone it.
+pub fn healed(a: Adventurer, amount: i64) -> Adventurer {
+    Adventurer { hitpoints: a.hitpoints + amount, ..a.clone() }
+}

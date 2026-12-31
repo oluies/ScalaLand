@@ -1,0 +1,47 @@
+namespace scalaland.func
+
+// Scala: AvatarSmokeTest.
+
+test "Opaque types prevent mixing strength with wisdom" {
+    let s = Strength.new(10)?
+    let w = Wisdom.new(10)?
+    // The line below is refused with `type_mismatch`:
+    // let confused: Strength = w
+    assert s.value() == 10
+    assert w.value() == 10
+}
+
+test "Hitpoints requires a positive value" {
+    let zero: Option<Hitpoints> = try Hitpoints.new(0)
+    let negative: Option<Hitpoints> = try Hitpoints.new(-1)
+    assert zero is .None
+    assert negative is .None
+}
+
+test "Hitpoints subtraction floors at 1, never throws" {
+    let hp = Hitpoints.new(5)?
+    let low = hp.minus(100)
+    assert low.value() == 1
+}
+
+test "Default given BattleSystem applies subtraction" {
+    // Scala finds the default `given` by itself. In Blood the default
+    // layer reaches `main` only; a test names the layer it wants.
+    provide { BattleSystem.Default } {
+        let a = Avatar.fresh("Attacker", 10, 5, 5)?
+        let b = Avatar.fresh("Target", 4, 5, 5)?
+        let bAfter = a.attack(b)
+        // damage = max(10 - 4, 0) = 6, target hp = max(8 - 6, 1) = 2
+        assert bAfter.hitpoints.value() == 2
+    }
+}
+
+test "Explicit provide selects the brutal ruleset" {
+    provide { BattleSystem.Brutal } {
+        let a = Avatar.fresh("Attacker", 10, 5, 5)?
+        let b = Avatar.fresh("Target", 4, 5, 5)?
+        let bAfter = a.attack(b)
+        // damage = max(10 - 8, 0) = 2, target hp = max(8 - 2, 1) = 6
+        assert bAfter.hitpoints.value() == 6
+    }
+}

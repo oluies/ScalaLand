@@ -1,0 +1,56 @@
+namespace scalaland.basics
+
+/// `if` is an expression: both branches give a value.
+pub fn describe(strength: i64) -> str {
+    if strength >= 10 { "strong" } else { "weak" }
+}
+
+/// `match` is an expression too, with literals, alternatives and
+/// guards.
+pub fn roll_name(roll: i64) -> str {
+    match roll {
+        1 => "fumble",
+        2 | 3 => "low",
+        n if n >= 6 => "critical",
+        _ => "ordinary",
+    }
+}
+
+/// A binding made with `let` can be assigned again. There is no `var`.
+pub fn hitpoints_after(hitpoints: i64, hits: Vec<i64>) -> i64 {
+    let left = hitpoints
+    for hit in hits {
+        left -= hit
+    }
+    std.num.max(left, 0)
+}
+
+/// A range counts from the first number up to, but not including,
+/// the last.
+pub fn sum_of_dice(no_dice: i64) -> i64 {
+    let total: i64 = 0
+    for _ in 0..no_dice {
+        total += 3
+    }
+    total
+}
+
+/// `loop` carries its state in its header and steps with `continue`.
+pub fn rounds_to_defeat(hitpoints: i64, damage: i64) -> i64
+    requires damage > 0
+{
+    loop (left: i64 = hitpoints, rounds: i64 = 0) {
+        if left <= 0 { break rounds }
+        continue(left - damage, rounds + 1)
+    }
+}
+
+/// Text is built with `$name` and `${expression}`.
+pub fn greeting(name: str, level: i64) -> str {
+    "Welcome, $name! You are level ${level + 1} tomorrow."
+}
+
+/// A tuple groups values without naming them.
+pub fn strongest(a: (str, i64), b: (str, i64)) -> str {
+    if a.1 >= b.1 { a.0.clone() } else { b.0.clone() }
+}

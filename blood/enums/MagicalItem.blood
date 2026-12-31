@@ -1,0 +1,58 @@
+namespace scalaland.enums
+
+/// Scala: `case class MagicalItem`.
+pub struct MagicalItem {
+    description: str,
+    modifiers: Map<CreatureFeature, i64>,
+}
+
+pub fn MagicalItem.getModifier(
+    item: MagicalItem,
+    feature: CreatureFeature,
+) -> i64 {
+    item.modifiers.lookup(feature) ?? 0
+}
+
+// Scala: `override def toString`.
+impl std.Show for MagicalItem {
+    fn show(x: MagicalItem, mut s: str) {
+        let mods: Vec<str> = []
+        for (k, v) in x.modifiers.entries() { mods.push("$k $v") }
+        s.push("${x.description} (${std.text.join(mods, ", ")})")
+    }
+}
+
+/// Scala: `case class MagicalItemList`.
+pub struct MagicalItemList {
+    items: Vec<MagicalItem> = [],
+}
+
+/// Scala: `copy(items = item :: items)`. The newest item is first.
+pub fn MagicalItemList.add(
+    list: MagicalItemList,
+    move item: MagicalItem,
+) -> MagicalItemList {
+    let items: Vec<MagicalItem> = [move item]
+    for old in list.items { items.push(old.clone()) }
+    MagicalItemList { items: move items }
+}
+
+pub fn MagicalItemList.calculateModifier(
+    list: MagicalItemList,
+    feature: CreatureFeature,
+) -> i64 {
+    let sum: i64 = 0
+    for item in list.items { sum += item.getModifier(feature) }
+    sum
+}
+
+// Scala: `override def toString`.
+impl std.Show for MagicalItemList {
+    fn show(x: MagicalItemList, mut s: str) {
+        s.push("---- Magical Items ----\n")
+        let lines: Vec<str> = []
+        for item in x.items { lines.push("$item") }
+        s.push(std.text.join(lines, "\n"))
+        s.push("\n-----------------------")
+    }
+}

@@ -1,0 +1,56 @@
+namespace scalaland.collections
+
+/// One member of a party of adventurers.
+@derive(Eq, Show)
+pub struct Member { name: str, strength: i64, hitpoints: i64 }
+
+/// `map` builds a new list from each element.
+pub fn names(party: Vec<Member>) -> Vec<str> {
+    party.map { m => m.name.clone() }
+}
+
+/// `filter` keeps the elements a closure says yes to.
+pub fn alive(party: Vec<Member>) -> Vec<Member> {
+    party.filter { m => m.hitpoints > 0 }
+}
+
+/// `fold` carries a result from element to element.
+pub fn total_hitpoints(party: Vec<Member>) -> i64 {
+    party.fold(0) { sum, m => sum + m.hitpoints }
+}
+
+/// A closure may use a value from the function around it.
+pub fn stronger_than(party: Vec<Member>, limit: i64) -> u64 {
+    party.count { m => m.strength > limit }
+}
+
+/// `find` gives an `Option`: the first match, or nothing.
+pub fn find_by_name(party: Vec<Member>, name: str) -> Option<Member> {
+    party.find { m => m.name == name }
+}
+
+/// Sorting changes the list in place, so the list is borrowed with
+/// `mut`.
+pub fn sort_by_strength(mut party: Vec<Member>) {
+    party.sort_by { a, b => b.strength.cmp(a.strength) }
+}
+
+/// A map from a name to a number. A missing key is not an error.
+pub fn hitpoints_by_name(party: Vec<Member>) -> Map<str, i64> {
+    let table: Map<str, i64> = Map.new()
+    for m in party {
+        table.insert(m.name.clone(), m.hitpoints)
+    }
+    table
+}
+
+/// A function can take a closure of its own.
+pub fn damage_all(
+    party: Vec<Member>,
+    damage: Member -> i64,
+) -> Vec<Member> {
+    party.map { m =>
+        let left = std.num.max(m.hitpoints - damage(m), 0)
+        Member { hitpoints: left, ..m.clone() }
+    }
+}

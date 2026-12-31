@@ -1,0 +1,60 @@
+namespace scalaland.func
+
+/// Scala: `trait BattleSystem` with `given default: BattleSystem`.
+/// A `given` that is found without being named is a service with a
+/// default layer.
+pub service BattleSystem default BattleSystem.Default {
+    fn damage(attacker: Strength, defender: Strength) -> i64;
+}
+
+pub layer BattleSystem.Default: BattleSystem {
+    fn damage(attacker: Strength, defender: Strength) -> i64 {
+        std.num.max(attacker.value() - defender.value(), 0)
+    }
+}
+
+/// Scala: `val brutal: BattleSystem`, passed with `using`.
+pub layer BattleSystem.Brutal: BattleSystem {
+    fn damage(attacker: Strength, defender: Strength) -> i64 {
+        std.num.max(attacker.value() - 2 * defender.value(), 0)
+    }
+}
+
+/// Scala: `case class Avatar`.
+pub struct Avatar {
+    name: str,
+    strength: Strength,
+    wisdom: Wisdom,
+    charisma: Charisma,
+    hitpoints: Hitpoints,
+}
+
+/// Scala: `def attack(target: Avatar)(using bs: BattleSystem): Avatar`.
+pub fn Avatar.attack(a: Avatar, target: Avatar) -> Avatar
+    needs { BattleSystem }
+{
+    let dmg = BattleSystem.damage(a.strength, target.strength)
+    Avatar { hitpoints: target.hitpoints.minus(dmg), ..target.clone() }
+}
+
+// Scala: `override def toString`.
+impl std.Show for Avatar {
+    fn show(x: Avatar, mut s: str) {
+        s.push("Avatar: ${x.name} (str ${x.strength.value()}, ")
+        s.push("wis ${x.wisdom.value()}, cha ${x.charisma.value()}, ")
+        s.push("hp ${x.hitpoints.value()})")
+    }
+}
+
+/// Scala: `Avatar.fresh(name, str, wis, cha)`.
+pub fn Avatar.fresh(name: str, str_: i64, wis: i64, cha: i64) -> Avatar
+    fails { IllegalArgument }
+{
+    Avatar {
+        name: name.clone(),
+        strength: Strength.new(str_)?,
+        wisdom: Wisdom.new(wis)?,
+        charisma: Charisma.new(cha)?,
+        hitpoints: Hitpoints.new(str_ * 2)?,
+    }
+}

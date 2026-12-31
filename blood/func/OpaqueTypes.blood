@@ -1,0 +1,74 @@
+namespace scalaland.func
+
+/// Scala: `IllegalArgumentException`, thrown by `require`.
+pub struct IllegalArgument { msg: str }
+
+/// Scala: `opaque type Strength = Int`.
+// GAP: opaque type aliases. A refined alias (`type Strength = i64 where
+// self >= 0`) is not a distinct type in Blood: a `Wisdom` is accepted
+// where a `Strength` is expected. A struct with one field is distinct.
+@derive(Copy, Eq, Show)
+pub struct Strength { priv n: i64 }
+
+@derive(Copy, Eq, Show)
+pub struct Wisdom { priv n: i64 }
+
+@derive(Copy, Eq, Show)
+pub struct Charisma { priv n: i64 }
+
+@derive(Copy, Eq, Show)
+pub struct Hitpoints { priv n: i64 }
+
+/// Scala: `Strength.apply`, with `require(n >= 0, ...)`.
+pub fn Strength.new(n: i64) -> Strength fails { IllegalArgument } {
+    if n >= 0 {
+        Strength { n }
+    } else {
+        fail IllegalArgument { msg: "strength must be non-negative" }
+    }
+}
+
+pub fn Strength.value(s: Strength) -> i64 { s.n }
+
+/// Scala: `def +(other: Int): Strength`.
+// GAP: operators cannot be defined for a type, so `+` has a name.
+pub fn Strength.plus(s: Strength, other: i64) -> Strength {
+    Strength { n: s.n + other }
+}
+
+pub fn Wisdom.new(n: i64) -> Wisdom fails { IllegalArgument } {
+    if n >= 0 {
+        Wisdom { n }
+    } else {
+        fail IllegalArgument { msg: "wisdom must be non-negative" }
+    }
+}
+
+pub fn Wisdom.value(w: Wisdom) -> i64 { w.n }
+
+pub fn Charisma.new(n: i64) -> Charisma fails { IllegalArgument } {
+    if n >= 0 {
+        Charisma { n }
+    } else {
+        fail IllegalArgument { msg: "charisma must be non-negative" }
+    }
+}
+
+pub fn Charisma.value(c: Charisma) -> i64 { c.n }
+
+pub fn Hitpoints.new(n: i64) -> Hitpoints fails { IllegalArgument } {
+    if n > 0 {
+        Hitpoints { n }
+    } else {
+        let msg = "a living character has at least 1 hitpoint"
+        fail IllegalArgument { msg }
+    }
+}
+
+pub fn Hitpoints.value(h: Hitpoints) -> i64 { h.n }
+
+/// Scala: `def -(damage: Int): Hitpoints`, which floors at 1.
+// GAP: operators, as for `Strength.plus`.
+pub fn Hitpoints.minus(h: Hitpoints, damage: i64) -> Hitpoints {
+    Hitpoints { n: std.num.max(h.n - damage, 1) }
+}
