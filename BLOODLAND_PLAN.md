@@ -49,7 +49,9 @@
 - Phase 3 done: `blood/traits/`, `blood/func/` and `blood/generic/` are ported, 19 of 19 tests green, with a README section and a CI job (`.github/workflows/blood.yml`, not yet run).
 - Decided 2026-12-31: merge gates are scoped per repository, with the code branch merging first (constitution 1.1.0), and Blood code for chapters with no Scala original is feature `specs/003-blood-chapter-code`.
 - Phase 4 done except an author's read: the chapter order was accepted on 2026-12-31 and all eleven chapters are written in Swedish, with every listing pulled from the code, except four that the compiler must refuse, which are written in the chapters and checked by compiling them. Five chapters use code written for the book (feature 003: `blood/intro`, `basics`, `ownership`, `collections`, `testing`); all Blood tests are green. The Swedish EPUB passes epubcheck; nobody has looked at it in Kindle Previewer.
-- Next: translation waits for the tooling task T017a and the authors' choice of translation backend. How the Ukrainian edition is distributed (see Known gaps) is also open, but only has to be answered before anything Ukrainian is published.
+- Phase 5 done as machine translation: English and Ukrainian were translated on this machine with a local model (the authors chose Ollama), and nobody has read them yet.
+- Phase 6 partly done: all three EPUBs build and pass epubcheck. Not done: covers, a look in Kindle Previewer, and the upload checklist.
+- Open for the authors: a read of each edition, and how the Ukrainian edition is distributed (see Known gaps), which has to be answered before anything Ukrainian is published.
 
 ## Mappings (see research.md for which are confirmed)
 

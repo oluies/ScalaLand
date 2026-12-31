@@ -59,8 +59,8 @@ description: "Task list for the BloodLand book volume"
 - [x] T016 [US3] Write po-blood/glossary.md with the Blood terms from specs/002-bloodland-book/data-model.md. The shared po/glossary.md is not extended: words such as `service`, `layer` and `move` are ordinary prose in the other volumes
 - [x] T017 [US3] Write po4a-blood.cfg (languages en and uk, catalogue directory po-blood/) and generate po-blood/messages.pot, po-blood/en.po, po-blood/uk.po. po4a extracts the root's `xml:lang="sv"` as a message; the tooling, not the translator, sets it to `en` and `uk`
 - [x] T017a [US3] Make translation of po-blood/ possible: scripts/translate.py reads only po/ and its prompt speaks of a Scala textbook. Either give it a catalogue-directory option, a glossary option and a volume-neutral prompt (an allowed change to a shared script), or write a wrapper for po-blood. Then correct the command in specs/002-bloodland-book/quickstart.md
-- [ ] T018 [US3] Translate po-blood/en.po and po-blood/uk.po with scripts/translate.py, with the backend the authors choose
-- [ ] T019 [US3] Run scripts/po-restore-code.py --apply on both catalogues, then add three checks to scripts/book/check-blood-volume.sh: (1) every `programlisting` in bloodland.en.xml and bloodland.uk.xml is byte-identical to the one at the same position in the flattened Swedish file. `po-restore-code.py --check` is not enough here: it leaves differences inside string literals and skips entries whose line count changed, and Blood listings carry English strings and test titles; (2) no untranslated or fuzzy prose message; (3) the root `xml:lang` of bloodland.<lang>.xml, and `dc:language` in the built package, equal <lang>
+- [x] T018 [US3] Translate po-blood/en.po and po-blood/uk.po with scripts/translate.py, with the backend the authors choose
+- [x] T019 [US3] Run scripts/po-restore-code.py --apply on both catalogues, then add three checks to scripts/book/check-blood-volume.sh: (1) every `programlisting` in bloodland.en.xml and bloodland.uk.xml is byte-identical to the one at the same position in the flattened Swedish file. `po-restore-code.py --check` is not enough here: it leaves differences inside string literals and skips entries whose line count changed, and Blood listings carry English strings and test titles; (2) no untranslated or fuzzy prose message; (3) the root `xml:lang` of bloodland.<lang>.xml, and `dc:language` in the built package, equal <lang>
 - [ ] T020 [P] [US3] Review the English edition's prose for terminology and tone
 - [ ] T021 [P] [US3] Review the Ukrainian edition's prose, and the spelling of the authors' names, with a Ukrainian reader
 
@@ -69,7 +69,7 @@ description: "Task list for the BloodLand book volume"
 **Independent Test**: three files, zero epubcheck errors, correct metadata.
 
 - [ ] T022 [P] [US4] Add covers epub/cover-{sv,en,uk}.jpg (placeholder until the authors supply art) and per-language titles
-- [ ] T023 [US4] Build all three with `scripts/build-bloodland-epub.sh all`, run epubcheck on each, and inspect metadata (authors in order, language, identifier)
+- [x] T023 [US4] Build all three with `scripts/build-bloodland-epub.sh all`, run epubcheck on each, and inspect metadata (authors in order, language, identifier)
 - [ ] T024 [US4] Check each file in Kindle Previewer, including Cyrillic in headings and contents
 - [ ] T025 [US4] Write the upload checklist for the authors (KDP fields per language, files, what the tooling does not do) in BLOODLAND_PLAN.md
 
@@ -93,7 +93,10 @@ description: "Task list for the BloodLand book volume"
   - The catalogues must be created with a UTF-8 charset header. Created empty, po4a drops every å, ä and ö from the source strings; the author name became "rjan". The Rust volume's `po-rust/` catalogues had this defect ("valda fr att ringa in en enda frga"); at the authors' request it is fixed on its own branch, `fix/po-rust-encoding` in the worktree `../ScalaBook-rustfix` (commits `d58542b`, `f776c88`), separate from the Blood volume so it can merge on its own.
   - Ollama had to be reinstalled (Homebrew) and `gemma4:31b` downloaded again (19 GB): the app and the model files were gone from the machine.
   - T019's checks are built as `scripts/book/check-blood-editions.py` and run from the gate: listings byte-identical to the Swedish, language code, authors, completeness.
-  - T018 (the translation run itself) is in progress; 229 prose entries per language.
+  - T018 done: 229 prose entries per language translated with `gemma4:31b`, about 20 minutes per language. Machine translation, not read by a person.
+  - The model added markup of its own in 29 of the 458 translated passages (glossary terms in angle brackets such as `<Avatar>`, extra `<code>` and `<emphasis>`), which made the English XML unparseable. `scripts/book/repair-blood-po.py --retranslate` redid them with the allowed tags listed in the instruction; all 29 came out right. The edition check now also requires the same tags as the source and valid DocBook, which it did not at first.
+  - T019 and T023 done: all three EPUBs build and pass epubcheck 5.4.0; each has its own identifier, the right language code, a translated title page and contents, and the three authors in order. Book commits `26203c6`, `034a8f9` and the one after.
+  - Open: T020 and T021 (a person's read of the English and the Ukrainian), T022 (covers), T024 (Kindle Previewer), T025 (upload checklist), T002a (Ukrainian distribution).
 - The listing gate needs `SCALALAND_DIR` pointing at a checkout that has `blood/`. That code is on `session/brazen-dunlin-42l7` only, so the book branch cannot merge before this one.
 - `scripts/book/check-ids.py` in ScalaBook gained `bloodland.xml` in its list of roots. That is the only existing file changed there besides `.gitignore`.
 
