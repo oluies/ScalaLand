@@ -8,16 +8,16 @@ pub struct IllegalArgument { msg: str }
 // self >= 0`) is not a distinct type in Blood: a `Wisdom` is accepted
 // where a `Strength` is expected. A struct with one field is distinct.
 @derive(Copy, Eq, Show)
-pub struct Strength { n: i64 }
+pub struct Strength { priv n: i64 }
 
 @derive(Copy, Eq, Show)
-pub struct Wisdom { n: i64 }
+pub struct Wisdom { priv n: i64 }
 
 @derive(Copy, Eq, Show)
-pub struct Charisma { n: i64 }
+pub struct Charisma { priv n: i64 }
 
 @derive(Copy, Eq, Show)
-pub struct Hitpoints { n: i64 }
+pub struct Hitpoints { priv n: i64 }
 
 /// Scala: `Strength.apply`, with `require(n >= 0, ...)`.
 pub fn Strength.new(n: i64) -> Strength fails { IllegalArgument } {

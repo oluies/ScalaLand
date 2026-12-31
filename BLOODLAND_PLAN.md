@@ -63,6 +63,6 @@
 ## Known gaps
 
 - KDP lists Ukrainian for paperback and hardcover only, not Kindle eBooks (checked 2026-12-31). The Ukrainian EPUB is still built; how it is distributed is the authors' decision (see `specs/002-bloodland-book/research.md`, R6).
-- Match types with `inline` (`Ability.perform`) probably have no equivalent. Port as separate functions and say so in the book.
-- Namespaces named `enum` or `trait` likely collide with keywords.
+- Match types with `inline` (`Ability.perform`) have no equivalent. The port returns an enum of the possible results, decided at run time, and says so.
+- `enum` and `trait` are keywords, so those namespaces are `scalaland.enums` and `scalaland.traits`.
 - `Int` becomes `i64` throughout, so subtraction followed by `.max(0)` keeps its meaning.

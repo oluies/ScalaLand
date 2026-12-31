@@ -25,8 +25,10 @@ description: "Task list for the BloodLand book volume"
 
 - [x] T004 Create the volume root src/main/resources/bloodland.xml (DocBook 5.2, `xml:lang="sv"`, title, subtitle, the three authors in order, abstract) and an empty preface in src/main/resources/chap/blood/preface.xml
 - [x] T005 Write scripts/book/sync-blood-listings.py per specs/002-bloodland-book/contracts/listing-marker.md (report, `--apply`, `--check`; `blood:` and `scala:` markers; code repo path from an environment variable, default ../ScalaLand)
+- [ ] T005a Build the `rejected` check in scripts/book/sync-blood-listings.py: compile the listing in a scratch package and expect the named diagnostic code
 - [x] T006 Write scripts/book/check-blood-volume.sh: listing check, schema validation against docbook.rng, scripts/book/check-ids.py
 - [x] T007 Write epub-bloodland.xsl and epub/bloodland.css over the docbook-xsl epub3 stylesheets, and scripts/build-bloodland-epub.sh producing build/epub/bloodland-<lang>.epub with metadata per specs/002-bloodland-book/contracts/edition-metadata.md
+- [ ] T007a Give each edition its own identifier, stable across rebuilds (a UUID until there is an ISBN), and `file-as` on the three creators, in epub-bloodland.xsl or scripts/build-bloodland-epub.sh; today the identifier is `_bloodland` for every language
 
 **Checkpoint**: an empty volume builds to a valid Swedish EPUB.
 
@@ -82,7 +84,7 @@ description: "Task list for the BloodLand book volume"
 - T009 is half done: the Swedish EPUB builds, its XHTML and package file are well-formed, `mimetype` is first in the archive, and the package lists the three authors in order with language `sv`. It has **not** been through epubcheck, which is not installed.
 - T010 (Kindle Previewer) is not done.
 - T011: a proposed chapter order is in `../ScalaBook-bloodland/BLOODLAND_PLAN.md`; the decision is the authors'.
-- Still open from T007: a unique identifier per edition (today it comes from the root's `xml:id` and is the same for every language), `file-as` on the creators, and a cover.
+- Still open from T007, tracked as T007a and T022: a unique identifier per edition, `file-as` on the creators, and a cover. The `rejected` listing check is T005a.
 - The listing gate needs `SCALALAND_DIR` pointing at a checkout that has `blood/`. That code is on `session/brazen-dunlin-42l7` only, so the book branch cannot merge before this one.
 - `scripts/book/check-ids.py` in ScalaBook gained `bloodland.xml` in its list of roots. That is the only existing file changed there besides `.gitignore`.
 

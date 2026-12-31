@@ -1,6 +1,15 @@
 # Quickstart: BloodLand volume
 
-All commands run in `../ScalaBook`.
+All commands run in the book repository. Until the branch `bloodland` is merged
+that is the worktree `../ScalaBook-bloodland`.
+
+The listing scripts read the code in ScalaLand. They look in `../ScalaLand` unless
+`SCALALAND_DIR` names another checkout, and it must be one that has `blood/`. Until
+this repository's session branch is merged, set it:
+
+```sh
+export SCALALAND_DIR=/path/to/the/ScalaLand/checkout/with/blood
+```
 
 ```sh
 brew install epubcheck                     # once; Kindle Previewer from Amazon

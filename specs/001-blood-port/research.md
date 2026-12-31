@@ -60,27 +60,27 @@ in by the spike (Constitution IV).
 - **Documented**: `type Percent = u64 where self <= 100`.
 - **Open**: is a refined alias nominal? If `Strength` and `Wisdom` are interchangeable, use `pub struct Strength { priv value: i64 }` with `Strength.new`. The base type is `i64` either way (D12), with the refinement `self >= 0` (`self >= 1` for `Hitpoints`).
 - **Note**: arithmetic operators cannot be overloaded, so `Strength + Int` and `Hitpoints - damage` become named methods (`plus`, `minus`). That is a gap for the list.
-- **Confirmed**: refined aliases are not nominal: a `Wisdom` is accepted where a `Strength` is expected (checked in the scratch project). The func chapter must use single-field structs. `Strength.check(-1)` returns `.None` for an alias; a struct needs its own constructor with a failure.
+- **Confirmed**: refined aliases are not nominal: a `Wisdom` alias is accepted where a `Strength` is expected. The func chapter uses single-field structs with a `priv` field (`pub struct Strength { priv n: i64 }`), built through `Strength.new`, which fails with `IllegalArgument`. Using a `Wisdom` as a `Strength` is refused with `type_mismatch`, and building `Hitpoints { n: 0 }` from another namespace is refused with `privacy_violation`.
 
 ### D9. `given` / `using BattleSystem`
 
 - **Documented**: `pub service BattleSystem default BattleSystem.Default { fn damage(a: Strength, d: Strength) -> i64; }`, `pub layer BattleSystem.Brutal: BattleSystem { .. }`, `provide { BattleSystem.Brutal } { .. }`. `main` gets the default without `provide`; tests write `provide`.
 - **Decision**: `attack(target)(using bs)` becomes `fn Avatar.attack(a, target) -> Avatar needs { BattleSystem }`.
 - **Open**: `default` is itself a reserved word in the declaration; the layer may need the name `Standard`. The Scala test "Default given applies" has no `provide` in Scala; in Blood the test must provide the default layer explicitly. Note as a difference, not a gap.
-- **Confirmed**: func test 14 ("Default given applies") therefore has to write `provide { BattleSystem.Standard }`; the default only reaches `main`. Yes in the scratch project: `service ... default X.Standard`, a second layer, `provide { BattleSystem.Brutal } { .. }`. A layer named `Default` was not tried.
+- **Confirmed**: yes. The layer is `BattleSystem.Default` (the name is allowed) and the second is `BattleSystem.Brutal`. Tests write `provide { BattleSystem.Default } { .. }` or `provide { BattleSystem.Brutal } { .. }`; the default only reaches `main`, so func test 14 names it.
 
 ### D10. Type class `Attackable[A]`
 
 - **Documented**: traits and `impl` blocks exist and are strictly pure; `fn biggest<T: std.Ord + std.Copy>(..)` shows bounds. No trait objects.
 - **Open**: declaration syntax for a user trait and its `impl` for `Avatar` and for a built-in integer; whether `impl` on a built-in type is allowed (orphan rules). `summon[Attackable[Int]]` has no direct form; the nearest is calling the trait function with an explicit type argument.
 - **Find out with**: `blood map --kind trait 'std.*'`, `blood show std.Ord`, `blood guide language`.
-- **Confirmed**: yes in the scratch project: `pub trait Attackable { fn hp(a: Self) -> i64; fn damaged(a: Self, damage: i64) -> Self; }`, `impl Attackable for Avatar { .. }`, `impl Attackable for i64 { .. }`, `fn Avatar.attack<T: Attackable>(attacker: Avatar, target: T) -> T`, method-call syntax `target.damaged(n)`. An integer literal passed to a generic parameter needs a typed binding (`let n: i64 = 10`). `summon` not tried yet.
+- **Confirmed**: yes. `pub trait Attackable { fn hp(a: Self) -> i64; fn damaged(a: Self, damage: i64) -> Self; }`, `impl Attackable for Avatar`, `impl Attackable for i64`, `fn Avatar.attack<T: Attackable>(attacker: Avatar, target: T) -> T`. `summon[Attackable[Int]].damaged(10, 3)` becomes the call `Attackable.damaged(n, 3)` with a typed `n: i64`; an untyped literal is refused with `untyped_literal`.
 
 ### D11. Sealed trait with parameters, classes extending it
 
 - **Decision**: `Race("Elf", Stats.forElf)` becomes an enum `Race { Elf, Dwarf }` with `race_name` and `base_stats` functions, or a struct value per race. Choose the form closer to the Scala test, which reads `Race.Elf.raceName`.
 - **Gap**: no inheritance, no trait parameters.
-- **Confirmed**: not tried yet (traits chapter).
+- **Confirmed**: yes (traits chapter). `Race` and `Profession` are enums deriving `std.Variants`, with `raceName`/`baseStats` and `professionName`/`damageMultiplier` as functions that match on them.
 
 ### D12. Numbers
 
@@ -92,7 +92,7 @@ in by the spike (Constitution IV).
 
 - **Decision**: new `.github/workflows/blood.yml` on `ubuntu-latest`, path-filtered to `blood/**`, installing the recorded version from the GitHub release with SHA-256 check, then `blood check`, `blood lint`, `blood test`.
 - **Open**: Clang 16+ on the runner image; cache location `~/.cache/blood`.
-- **Confirmed**: not tried yet.
+- **Confirmed**: written (`.github/workflows/blood.yml`), not run: nothing is pushed. The installer's `--version VER` flag is in its usage text (`tools/install/install.sh`, read 2026-12-31).
 
 ## Spike result (2026-12-31, Blood 0.0.28)
 
