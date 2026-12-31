@@ -20,5 +20,7 @@ test "greets" {
 test "hello writes the greeting" {
     provide { std.sys.Stdio.Capture } {
         hello()?
+        let written = std.sys.Stdio.Capture.stdout_text()?
+        assert written == "hello from ScalaLand\n"
     }
 }

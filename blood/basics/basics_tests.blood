@@ -34,4 +34,5 @@ test "text interpolation" {
 
 test "tuples" {
     assert strongest(("Gimli", 12), ("Bilbo", 6)) == "Gimli"
+    assert strongest(("Bilbo", 6), ("Gimli", 12)) == "Gimli"
 }

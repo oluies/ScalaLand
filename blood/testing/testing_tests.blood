@@ -9,10 +9,17 @@ test "a test chooses the dice" {
     }
 }
 
-test "real dice stay within their range" (seed: u64) {
+test "real dice stay within their range" {
     provide { scalaland.enums.DieRoll.Live, std.sys.Random.Live } {
         let roll = scalaland.enums.DieRoll.roll(2)
         assert roll >= 2 && roll <= 12
+    }
+}
+
+test "heavy armour stops every blow" (seed: u64) {
+    let strength = seed.to_i64()
+    provide { scalaland.enums.DieRoll.Fixed } {
+        assert blow(strength, 20) == 0
     }
 }
 

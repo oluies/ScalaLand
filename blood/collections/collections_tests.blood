@@ -28,8 +28,11 @@ test "a closure captures a value" {
 }
 
 test "find gives an Option" {
-    let found = find_by_name(party(), "Gimli")
-    assert found is .Some(_)
+    let name = match find_by_name(party(), "Gimli") {
+        .Some(m) => m.name.clone(),
+        .None => "",
+    }
+    assert name == "Gimli"
     assert (find_by_name(party(), "Smaug")) is .None
 }
 
@@ -42,7 +45,8 @@ test "sort_by orders the party in place" {
 test "a map answers with an Option" {
     let table = hitpoints_by_name(party())
     assert (table.lookup("Bilbo") ?? 0) == 12
-    assert (table.lookup("Smaug") ?? 0) == 0
+    assert table.lookup("Doomed") == .Some(0)
+    assert table.lookup("Smaug") is .None
 }
 
 test "a closure as a parameter" {
