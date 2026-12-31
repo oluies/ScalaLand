@@ -40,7 +40,7 @@ before the other three chapters start. A separate CI job checks the Blood code.
 | I. Close to the Scala 3 source | Pass | Same file names, type names and order; deviations commented |
 | II. One Blood test per ScalaTest case | Pass | 19 tests mapped in [contracts/test-map.md](contracts/test-map.md) |
 | III. Name every gap | Pass | Gap list in research.md, mirrored by `// GAP:` comments and the README |
-| IV. Verify before asserting | Pass, with open items | research.md separates "read in the docs" from "confirmed by the compiler"; the second column is empty until the spike |
+| IV. Verify before asserting | Pass | research.md separates "Documented" from "Confirmed"; every decision has a Confirmed line checked against Blood 0.0.28, except CI (D13), which has not run |
 | V. Every listing compiles | N/A here | Belongs to feature 002; this feature supplies the tested code |
 | VI. Swedish prose source | N/A here | |
 | VII. Record the Blood version | Pass | Recorded in the package; CI installs exactly that version |

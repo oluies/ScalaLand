@@ -3,8 +3,10 @@
 Sources read on 2026-12-31 from the `dev` branch of `anomalyco/blood` (its skill says it matches the v0.0.28 snapshot): `README.md`,
 `skills/blood/SKILL.md`, `skills/blood/references/language.md`,
 `skills/blood/examples/tour.blood`, `docs/guide/{language,effects,testing}.md`.
-Nothing here has been run through the compiler yet. Once Blood is installed, `blood guide`, `blood map` and `blood show` from the installed binary are the authority, not these copies. The "Confirmed" lines are filled
-in by the spike (Constitution IV).
+The "Documented" lines were read from those guides. The "Confirmed" lines were
+checked against the installed Blood 0.0.28 compiler during the spike and the port
+(Constitution IV); its `blood guide`, `blood map` and `blood show` are the authority,
+not the copies read beforehand.
 
 ## Decisions
 

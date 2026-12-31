@@ -30,7 +30,7 @@
 ## Phase 4: the Swedish volume
 
 - Chapter list decided after the spike, reusing RustLand's outline where Blood behaves the same way and its gates (`check-ids.py`, a `check-blood-volume.sh`).
-- A gate that extracts every `programlisting` and compiles it against the pinned Blood version.
+- Listings are pulled from the tested Blood files by a sync script and never typed by hand; the gate fails on drift and runs `blood check` and `blood test` on the code it quotes.
 
 ## Phase 5: English and Ukrainian
 
@@ -55,7 +55,7 @@
 - `case class` and `copy(...)` → `struct` and `T { field, ..old }`; `toString` → a `Show` impl.
 - `throw DeathException` and `require` → `fails { Death }`, or `requires` clauses.
 - `given` / `using BattleSystem` → `service` + `layer` + `provide`. This is the closest match in the port.
-- `DieRoll` on `math.random` → `needs` on a random service, seeded in tests.
+- `DieRoll` on `math.random` → `needs` on a `DieRoll` service, with a fixed layer (every die shows 3) in tests.
 - `opaque type Strength = Int` → single-field structs. Refined aliases (`type Strength = i64 where ...`) turned out not to be distinct types.
 - `Attackable[A]` with given instances → `trait` + `impl Attackable for Avatar`, confirmed in a scratch project.
 - Trait parameters and `sealed trait` + classes → enum or struct values, since Blood has no inheritance.

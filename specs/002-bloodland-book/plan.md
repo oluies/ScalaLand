@@ -42,9 +42,9 @@ the tested code of feature `001-blood-port` and checked on every build.
 | III. Name every gap | Pass | Gaps from 001's research.md become prose where they occur, plus a closing "chapters that do not exist" chapter |
 | IV. Verify before asserting | Pass | No chapter is written before its code is green; the chapter list is fixed after the spike |
 | V. Every listing compiles | Pass | Listings are generated from tested files by `sync-blood-listings.py`; `--check` fails on drift |
-| VI. Swedish is the single prose source | Pass | po4a from the flattened Swedish XML; `po-restore-code.py --check` keeps code identical |
+| VI. Swedish is the single prose source | Pass | po4a from the flattened Swedish XML; a check that every listing in the translated XML is byte-identical to the Swedish one (T019), since `po-restore-code.py --check` ignores string literals |
 | VII. Record the Blood version | Pass | The volume's preface states the Blood version it was checked against, read from the code repo |
-| VIII. Scala build untouched | Pass | Work is in `../ScalaBook`, in new files only |
+| VIII. Scala build untouched | Pass | Work is in `../ScalaBook`, in new files, plus four shared files: `scripts/book/check-ids.py` (the volume added to its roots), `.gitignore`, `README.md` (T027) and, if T017a goes that way, `scripts/translate.py`. The other volumes' sources, catalogues and outputs do not change |
 
 No violations; Complexity Tracking is empty.
 

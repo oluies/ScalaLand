@@ -24,7 +24,8 @@ Translate, after the Swedish text is stable:
 ```sh
 xmllint --xinclude src/main/resources/bloodland.xml > src/main/resources/bloodland.flat.xml
 po4a po4a-blood.cfg
-scripts/translate.py ollama en --po-dir po-blood   # or the batch backend; flag name to verify
+# translate po-blood/en.po and po-blood/uk.po: not possible yet. scripts/translate.py
+# reads only po/ (task T017a)
 .venv/bin/python scripts/po-restore-code.py --apply po-blood/en.po po-blood/uk.po
 po4a po4a-blood.cfg
 scripts/build-bloodland-epub.sh all

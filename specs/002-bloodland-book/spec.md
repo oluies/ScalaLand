@@ -88,7 +88,7 @@ Kindle Previewer with cover, working table of contents and correct language.
 
 ### Edge Cases
 
-- A listing wider than a Kindle screen: it wraps or scrolls, and the source keeps listings within an agreed width.
+- A listing wider than a Kindle screen: it wraps. Blood source keeps to an agreed width; Scala source cannot be changed, so its long lines wrap on the device.
 - A listing that is meant not to compile: it is marked, and the check expects the compiler's rejection.
 - Compiler output quoted in the book: it stays in English in all editions, since no compiler prints Swedish or Ukrainian.
 - Blood changes syntax between releases: listings are re-synced from the code and the check re-run before a rebuild.
@@ -105,16 +105,16 @@ Kindle Previewer with cover, working table of contents and correct language.
 - **FR-002**: Prose MUST be written in Swedish; English and Ukrainian MUST be produced by translation from it. No German edition.
 - **FR-003**: The authors MUST be given as Anthony Lundberg, Örjan Lundberg, Olle Kullberg, in that order, on the title page and in the metadata of all three editions.
 - **FR-004**: The first written chapter MUST be the enumeration chapter matching the code spike, and the chapter list for the rest MUST be decided after it and recorded.
-- **FR-005**: Every Blood listing MUST come from, and be checked against, code that is compiled and tested; the check MUST fail the build on drift.
+- **FR-005**: Every Blood listing MUST come from, and be checked against, code that is compiled and tested. The build command MUST run that check first and produce no file on drift.
 - **FR-006**: Scala listings shown for comparison MUST match the Scala sources in this repository.
 - **FR-007**: Code listings MUST be byte-identical across the three editions; a check MUST enforce it.
 - **FR-008**: Each Scala feature without a Blood counterpart MUST be named in the prose where it would have appeared.
 - **FR-009**: Each edition MUST be built as one reflowable e-book file with cover, title page, table of contents, language code and metadata.
 - **FR-010**: Each edition MUST pass e-book validation with zero errors and be checked in a Kindle previewer.
-- **FR-011**: Translation MUST use a shared glossary of terms that stay untranslated, extended with Blood terms.
+- **FR-011**: Translation MUST use a glossary of terms that stay untranslated: the shared one, plus a glossary of Blood terms kept with this volume.
 - **FR-012**: One command per edition MUST build it, and one command MUST run all checks without changing files.
 - **FR-013**: Publishing to the store is done by the authors; nothing in this feature uploads or publishes.
-- **FR-014**: The Scala book and the Rust volume, their catalogues and their builds MUST NOT change.
+- **FR-014**: The sources, translation catalogues and built output of the Scala book and the Rust volume MUST NOT change. Shared tooling may gain what this volume needs, listed in the plan.
 
 ### Key Entities
 

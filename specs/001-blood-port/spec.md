@@ -104,7 +104,7 @@ the Scala job's result unchanged, and the other way round.
 - **FR-002**: Each Blood source file MUST be named after the Scala file it ports and keep its types, methods and their order, with Blood naming conventions applied where the language requires them.
 - **FR-003**: Each of the 19 ScalaTest cases (6 enum, 4 trait, 5 func, 4 generic) MUST have one Blood test with the same intent.
 - **FR-004**: Dice rolls MUST go through a replaceable source of randomness so tests can fix the outcome.
-- **FR-005**: `DeathException` and `require` failures MUST become declared failures or preconditions that a test can observe.
+- **FR-005**: `DeathException`, and every `require` whose refusal a Scala test observes, MUST become a declared failure with a Blood test. A `require` that no Scala test observes MAY stay a precondition; a Blood test cannot observe a broken precondition without a capability the port does not take, so it is untested and listed as a gap.
 - **FR-006**: The four stat types (`Strength`, `Wisdom`, `Charisma`, `Hitpoints`) MUST be distinct types that cannot be passed for one another, with their validation rules kept.
 - **FR-007**: The battle system MUST have a default and a "brutal" variant, selectable for a scope without passing it through every call.
 - **FR-008**: `Attackable` MUST work for both `Avatar` and a plain integer through one generic `attack`.

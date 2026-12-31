@@ -38,7 +38,7 @@ description: "Task list for the BloodLand book volume"
 
 - [x] T008 [US1] Write the enum chapter in Swedish in src/main/resources/chap/blood/enum.xml, with Scala and Blood listings marked and filled by the sync script
 - [x] T009 [US1] Build the Swedish EPUB, run epubcheck, fix errors in epub-bloodland.xsl or the build script
-- [ ] T010 [US1] Look at build/epub/bloodland-sv.epub in Kindle Previewer on phone, tablet and e-reader profiles; settle listing width and wrapping in epub/bloodland.css and record the width limit in BLOODLAND_PLAN.md
+- [ ] T010 [US1] Look at build/epub/bloodland-sv.epub in Kindle Previewer on phone, tablet and e-reader profiles; settle listing width and wrapping in epub/bloodland.css and record the width limit in BLOODLAND_PLAN.md. If the width changes from 72, carry it to specs/002-bloodland-book/contracts/listing-marker.md and `MAX_WIDTH` in scripts/book/sync-blood-listings.py, re-wrap blood/ in the code repository and rerun its gates
 - [ ] T011 [US1] Decide the chapter list and order with the authors and write BLOODLAND_PLAN.md (Swedish, modelled on RUSTLAND_PLAN.md); list the Blood code each chapter needs beyond feature 001 and add those as tasks to specs/001-blood-port/tasks.md
 
 **Checkpoint**: the format is proven and the chapter list is fixed. Everything below depends on T011.
@@ -56,10 +56,11 @@ description: "Task list for the BloodLand book volume"
 
 **Independent Test**: both catalogues are 100% translated and the code-identity check passes.
 
-- [ ] T016 [US3] Add the Blood terms from specs/002-bloodland-book/data-model.md to po/glossary.md
-- [ ] T017 [US3] Write po4a-blood.cfg (languages en and uk, catalogue directory po-blood/) and generate po-blood/messages.pot, po-blood/en.po, po-blood/uk.po
+- [ ] T016 [US3] Write po-blood/glossary.md with the Blood terms from specs/002-bloodland-book/data-model.md. The shared po/glossary.md is not extended: words such as `service`, `layer` and `move` are ordinary prose in the other volumes
+- [ ] T017 [US3] Write po4a-blood.cfg (languages en and uk, catalogue directory po-blood/) and generate po-blood/messages.pot, po-blood/en.po, po-blood/uk.po. po4a extracts the root's `xml:lang="sv"` as a message; the tooling, not the translator, sets it to `en` and `uk`
+- [ ] T017a [US3] Make translation of po-blood/ possible: scripts/translate.py reads only po/ and its prompt speaks of a Scala textbook. Either give it a catalogue-directory option, a glossary option and a volume-neutral prompt (an allowed change to a shared script), or write a wrapper for po-blood. Then correct the command in specs/002-bloodland-book/quickstart.md
 - [ ] T018 [US3] Translate po-blood/en.po and po-blood/uk.po with scripts/translate.py, with the backend the authors choose
-- [ ] T019 [US3] Run scripts/po-restore-code.py --apply on both catalogues and add its `--check` and a completeness check (no untranslated or fuzzy prose) to scripts/book/check-blood-volume.sh
+- [ ] T019 [US3] Run scripts/po-restore-code.py --apply on both catalogues, then add three checks to scripts/book/check-blood-volume.sh: (1) every `programlisting` in bloodland.en.xml and bloodland.uk.xml is byte-identical to the one at the same position in the flattened Swedish file. `po-restore-code.py --check` is not enough here: it leaves differences inside string literals and skips entries whose line count changed, and Blood listings carry English strings and test titles; (2) no untranslated or fuzzy prose message; (3) the root `xml:lang` of bloodland.<lang>.xml, and `dc:language` in the built package, equal <lang>
 - [ ] T020 [P] [US3] Review the English edition's prose for terminology and tone
 - [ ] T021 [P] [US3] Review the Ukrainian edition's prose, and the spelling of the authors' names, with a Ukrainian reader
 
@@ -80,7 +81,7 @@ description: "Task list for the BloodLand book volume"
 
 ## Status after the spike (2026-12-31)
 
-- Done in `../ScalaBook-bloodland` (a git worktree of ScalaBook on the new local branch `bloodland`, cut from `docbook-5.2`, commits `ac792b4`, `9cf37d5`, `a4e233d`, not pushed): T001, T004, T005, T006, T007, T007a, T008 and T009. T005a is open.
+- Done in `../ScalaBook-bloodland` (a git worktree of ScalaBook on the new local branch `bloodland`, cut from `docbook-5.2`, commits `ac792b4`, `9cf37d5`, `a4e233d`, `HEAD` of `bloodland`, not pushed): T001, T004, T005, T006, T007, T007a, T008 and T009. T005a is open.
 - T009 done: the Swedish EPUB passes epubcheck 5.4.0 (EPUB 3.4 rules) with no errors or warnings. The build script now runs epubcheck itself. The package lists the three authors in order, each with `file-as`, language `sv`, and a UUID of its own (T007a).
 - T003: epubcheck 5.4.0 is installed with Homebrew. Kindle Previewer is not.
 - T010 (Kindle Previewer) is not done.
@@ -92,8 +93,9 @@ description: "Task list for the BloodLand book volume"
 ## Dependencies & Execution Order
 
 - Feature 001 US1 → Setup and Foundational here → US1 → T011 → US2 → US3 → US4.
+- T002a (how the Ukrainian edition is distributed) comes before the Ukrainian half of US3 and US4: T017–T019 for `uk`, T021, and `uk` in T022–T024. What each answer adds: outside KDP, a check of that store's requirements; a paperback, a print PDF through the FOP chain with a Cyrillic font, for which no task exists yet; waiting, no Ukrainian translation for now.
 - US3 starts only when the Swedish text is stable; a later Swedish edit returns messages to untranslated.
-- Tasks needing a person: T001 (branch), T003 (install), T010 and T024 (looking at a device), T011 (chapter list), T018 (translation backend), T021 (Ukrainian review), and all publishing.
+- Tasks needing a person: T002a (Ukrainian distribution), T001 (branch), T003 (install), T010 and T024 (looking at a device), T011 (chapter list), T018 (translation backend), T021 (Ukrainian review), and all publishing.
 
 ## Implementation Strategy
 
