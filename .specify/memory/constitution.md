@@ -1,6 +1,6 @@
 <!--
 Sync Impact Report
-Version change: 1.0.0 → 1.1.0
+Version change: 1.0.0 → 1.1.0 → 1.1.1 (patch: the publishing gate is per edition)
 Modified principles: II (adds the test rule for code with no Scala original)
 Modified sections: Workflow and Quality Gates (gates scoped per repository and per
   stage, merge order stated); Technology and Scope Constraints (names feature 003)
@@ -109,8 +109,9 @@ changed by BloodLand work, apart from adding a separate Blood CI job.
   (which runs `blood check` and `blood test` on the code it quotes), DocBook
   validation and the id check green, and the EPUB of every edition that exists so
   far clean in epubcheck.
-- Gate before publishing, and before feature 002 is declared done: epubcheck clean
-  for all three languages, and each edition looked at in Kindle Previewer.
+- Gate before publishing an edition: that edition's EPUB clean in epubcheck and
+  looked at in Kindle Previewer. One edition does not wait for another.
+- Feature 002 is done when all three editions have passed that gate.
 - Merge order: the code branch here merges first. The book's listing gate reads
   `blood/`, so the book branch merges only when the code it quotes is on the main
   branch.
@@ -126,4 +127,4 @@ removed or redefined principle, MINOR for a new principle or section, PATCH for
 wording. Every plan's Constitution Check MUST list the eight principles and state
 pass or justified exception for each.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
+**Version**: 1.1.1 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
