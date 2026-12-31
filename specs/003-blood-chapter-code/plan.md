@@ -1,113 +1,92 @@
-# Implementation Plan: [FEATURE]
+# Implementation Plan: Blood code for chapters with no Scala original
 
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
+**Branch**: `session/brazen-dunlin-42l7` (feature `003-blood-chapter-code`) | **Date**: 2026-12-31 | **Spec**: [spec.md](spec.md)
 
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
-
-**Note**: This template is filled in by the `/speckit-plan` command. See `.specify/templates/plan-template.md` for the execution workflow.
+**Input**: Feature specification from `specs/003-blood-chapter-code/spec.md`
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+The chapter order was decided on 2026-12-31 (`../ScalaBook-bloodland/BLOODLAND_PLAN.md`).
+Four of its eleven chapters need Blood code that the four ported packages do not
+have: basics (2), ownership (3), collections (9) and tests (10). Each gets a
+directory and namespace of its own under `blood/`, with tests, written in Blood's
+own naming style.
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
+**Language/Version**: Blood 0.0.28, the pin of feature 001 (`blood/package.blood`).
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Primary Dependencies**: Blood `std`. The testing unit uses `scalaland.enums.DieRoll` from feature 001.
 
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Storage**: N/A
 
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Testing**: `blood test`; tests in `<unit>_tests.blood` beside the code.
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Target Platform**: as feature 001.
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Project Type**: library; four more namespaces in the existing package.
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**Performance Goals**: all Blood tests together under one minute (SC-005).
 
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+**Constraints**: the four ported directories gain no files (FR-002); lines at most 72 columns (FR-005); the CI job definition does not change (FR-008).
 
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
-
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Scale/Scope**: four units, about 200 lines of code and 22 tests.
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+| Principle | Status | How |
+|---|---|---|
+| I. Close to the Scala 3 source | N/A | There is no Scala source for this code; it uses ScalaLand's world and names (FR-003) |
+| II. Tests | Pass | The rule for code with no Scala original: every public function is called from a test, and each claim a chapter makes has a test |
+| III. Name every gap | N/A | Nothing is ported here |
+| IV. Verify before asserting | Pass | Every construct was compiled before this plan was written; see [research.md](research.md) |
+| V. Every listing compiles | Pass | The units are the tested source the book's listings are pulled from |
+| VI. Swedish prose source | N/A | |
+| VII. Record the Blood version | Pass | Same pin as 001 |
+| VIII. Scala build untouched | Pass | Only new files under `blood/`, and the README table |
+
+No violations; Complexity Tracking is empty.
 
 ## Project Structure
 
 ### Documentation (this feature)
 
 ```text
-specs/[###-feature]/
-├── plan.md              # This file (/speckit-plan command output)
-├── research.md          # Phase 0 output (/speckit-plan command)
-├── data-model.md        # Phase 1 output (/speckit-plan command)
-├── quickstart.md        # Phase 1 output (/speckit-plan command)
-├── contracts/           # Phase 1 output (/speckit-plan command)
-└── tasks.md             # Phase 2 output (/speckit-tasks command - NOT created by /speckit-plan)
+specs/003-blood-chapter-code/
+├── plan.md
+├── research.md      # what the compiler confirmed, and one refusal
+└── tasks.md
 ```
+
+No data model or contracts: the units are small examples with no shared model, and
+their interface to the book is the listing-marker contract of feature 002.
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+blood/
+├── basics/        # chapter 2   namespace scalaland.basics
+│   ├── basics.blood
+│   └── basics_tests.blood
+├── ownership/     # chapter 3   namespace scalaland.ownership
+│   ├── ownership.blood
+│   └── ownership_tests.blood
+├── collections/   # chapter 9   namespace scalaland.collections
+│   ├── collections.blood
+│   └── collections_tests.blood
+└── testing/       # chapter 10  namespace scalaland.testing
+    ├── testing.blood
+    └── testing_tests.blood
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: one directory and namespace per chapter that needs code,
+named after the chapter, one source file and one test file each. Files and functions
+are snake_case (FR-010 default); the ported units keep their Scala names. The unit
+for chapter 10 is `testing`, since a namespace called `tests` would read like a test
+directory.
 
 ## Complexity Tracking
 
-> **Fill ONLY if Constitution Check has violations that must be justified**
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+No violations.

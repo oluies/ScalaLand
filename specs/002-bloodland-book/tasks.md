@@ -39,7 +39,7 @@ description: "Task list for the BloodLand book volume"
 - [x] T008 [US1] Write the enum chapter in Swedish in src/main/resources/chap/blood/enum.xml, with Scala and Blood listings marked and filled by the sync script
 - [x] T009 [US1] Build the Swedish EPUB, run epubcheck, fix errors in epub-bloodland.xsl or the build script
 - [ ] T010 [US1] Look at build/epub/bloodland-sv.epub in Kindle Previewer on phone, tablet and e-reader profiles; settle listing width and wrapping in epub/bloodland.css and record the width limit in BLOODLAND_PLAN.md. If the width changes from 72, carry it to specs/002-bloodland-book/contracts/listing-marker.md and `MAX_WIDTH` in scripts/book/sync-blood-listings.py, re-wrap blood/ in the code repository and rerun its gates
-- [ ] T011 [US1] Decide the chapter list and order with the authors and write BLOODLAND_PLAN.md (Swedish, modelled on RUSTLAND_PLAN.md); list the Blood code each chapter needs beyond feature 001, then plan and task it in specs/003-blood-chapter-code (feature 001 keeps its scope)
+- [x] T011 [US1] Decide the chapter list and order with the authors and write BLOODLAND_PLAN.md (Swedish, modelled on RUSTLAND_PLAN.md); list the Blood code each chapter needs beyond feature 001, then plan and task it in specs/003-blood-chapter-code (feature 001 keeps its scope)
 
 **Checkpoint**: the format is proven and the chapter list is fixed. Everything below depends on T011.
 
@@ -85,7 +85,7 @@ description: "Task list for the BloodLand book volume"
 - T009 done: the Swedish EPUB passes epubcheck 5.4.0 (EPUB 3.4 rules) with no errors or warnings. The build script now runs epubcheck itself. The package lists the three authors in order, each with `file-as`, language `sv`, and a UUID of its own (T007a).
 - T003: epubcheck 5.4.0 is installed with Homebrew. Kindle Previewer is not.
 - T010 (Kindle Previewer) is not done.
-- T011: a proposed chapter order is in `../ScalaBook-bloodland/BLOODLAND_PLAN.md`; the decision is the authors'.
+- T011 done: the authors accepted the proposed chapter order on 2026-12-31 (`../ScalaBook-bloodland/BLOODLAND_PLAN.md`). The code beyond feature 001 is planned in feature 003.
 - Still open: a cover (T022) and the `rejected` listing check (T005a).
 - The listing gate needs `SCALALAND_DIR` pointing at a checkout that has `blood/`. That code is on `session/brazen-dunlin-42l7` only, so the book branch cannot merge before this one.
 - `scripts/book/check-ids.py` in ScalaBook gained `bloodland.xml` in its list of roots. That is the only existing file changed there besides `.gitignore`.
