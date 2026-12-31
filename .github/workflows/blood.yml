@@ -34,7 +34,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Check that the workflow and the package pin the same version
-        run: grep -q "toolchain: \"$BLOOD_VERSION\"" package.blood
+        run: |
+          grep -q "toolchain: \"$BLOOD_VERSION\"" package.blood
 
       # The installer is taken from the release tag, and it checks the archive
       # against the release's SHA256SUMS.txt before unpacking it.

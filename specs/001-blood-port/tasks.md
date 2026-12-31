@@ -81,7 +81,7 @@ description: "Task list for the Blood port of the Scala 3 chapters"
 ## Phase 6: User Story 4 - CI (Priority: P3)
 
 - [x] T028 [US4] Add .github/workflows/blood.yml: path filter on blood/**, install the recorded Blood version with checksum verification, run `blood check`, `blood lint`, `blood test`
-- [ ] T029 [US4] Confirm that no existing workflow file, build.sbt, project/ or src/ file changed (`git diff --stat master`), and that `sbt test` still reports 37 green
+- [x] T029 [US4] Confirm that no existing workflow file, build.sbt, project/ or src/ file changed (`git diff --stat master`), and that `sbt test` still reports 37 green
 
 ## Phase 7: Polish
 
@@ -93,7 +93,8 @@ description: "Task list for the Blood port of the Scala 3 chapters"
 
 - T001–T028 done. 19 of 19 tests green; `blood check` and `blood lint` clean.
 - T028: `.github/workflows/blood.yml` is written but has never run, because nothing is pushed.
-- T029–T032 open: the Scala side has not been re-run with `sbt test` in this session (no Scala file changed), the quickstart has not been followed from a clean shell, and timings are not recorded.
+- T029 done: `git diff master` is empty for `build.sbt`, `project/`, `src/` and the three existing workflows, and `sbt test` reports 37 succeeded.
+- T030–T032 open: the quickstart has not been followed from a clean shell, and timings are not recorded.
 
 ## Dependencies & Execution Order
 
