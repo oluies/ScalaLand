@@ -1,0 +1,25 @@
+namespace scalaland.ownership
+
+test "a borrow leaves the value with the caller" {
+    let a = Adventurer { name: "Bilbo", hitpoints: 8 }
+    assert describe(a) == "Bilbo has 8 hitpoints"
+    assert a.hitpoints == 8
+}
+
+test "mut changes the caller's value" {
+    let a = Adventurer { name: "Bilbo", hitpoints: 8 }
+    heal(mut a, 4)
+    assert a.hitpoints == 12
+}
+
+test "move hands the value over" {
+    let a = Adventurer { name: "Gimli", hitpoints: 20 }
+    assert retire(move a) == "Gimli has retired"
+}
+
+test "clone leaves the original alone" {
+    let a = Adventurer { name: "Bilbo", hitpoints: 8 }
+    let b = healed(a, 4)
+    assert b.hitpoints == 12
+    assert a.hitpoints == 8
+}

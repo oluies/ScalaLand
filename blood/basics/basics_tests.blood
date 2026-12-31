@@ -1,0 +1,37 @@
+namespace scalaland.basics
+
+test "if is an expression" {
+    assert describe(12) == "strong"
+    assert describe(3) == "weak"
+}
+
+test "match covers literals, alternatives and guards" {
+    assert roll_name(1) == "fumble"
+    assert roll_name(3) == "low"
+    assert roll_name(6) == "critical"
+    assert roll_name(4) == "ordinary"
+}
+
+test "a for loop walks a list" {
+    assert hitpoints_after(10, [3, 4]) == 3
+    assert hitpoints_after(5, [3, 4]) == 0
+}
+
+test "a range leaves out its upper end" {
+    assert sum_of_dice(4) == 12
+    assert sum_of_dice(0) == 0
+}
+
+test "loop carries its state" {
+    assert rounds_to_defeat(10, 3) == 4
+    assert rounds_to_defeat(9, 3) == 3
+}
+
+test "text interpolation" {
+    let text = greeting("Bilbo", 2)
+    assert text == "Welcome, Bilbo! You are level 3 tomorrow."
+}
+
+test "tuples" {
+    assert strongest(("Gimli", 12), ("Bilbo", 6)) == "Gimli"
+}

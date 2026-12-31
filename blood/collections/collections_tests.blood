@@ -1,0 +1,51 @@
+namespace scalaland.collections
+
+fn party() -> Vec<Member> {
+    [
+        Member { name: "Bilbo", strength: 6, hitpoints: 12 },
+        Member { name: "Gimli", strength: 12, hitpoints: 24 },
+        Member { name: "Doomed", strength: 3, hitpoints: 0 },
+    ]
+}
+
+test "map builds a list of names" {
+    assert names(party()) == ["Bilbo", "Gimli", "Doomed"]
+}
+
+test "filter keeps the living" {
+    let living = alive(party())
+    assert living.len() == 2
+    assert names(living) == ["Bilbo", "Gimli"]
+}
+
+test "fold sums the hitpoints" {
+    assert total_hitpoints(party()) == 36
+}
+
+test "a closure captures a value" {
+    assert stronger_than(party(), 5) == 2
+    assert stronger_than(party(), 20) == 0
+}
+
+test "find gives an Option" {
+    let found = find_by_name(party(), "Gimli")
+    assert found is .Some(_)
+    assert (find_by_name(party(), "Smaug")) is .None
+}
+
+test "sort_by orders the party in place" {
+    let p = party()
+    sort_by_strength(mut p)
+    assert names(p) == ["Gimli", "Bilbo", "Doomed"]
+}
+
+test "a map answers with an Option" {
+    let table = hitpoints_by_name(party())
+    assert (table.lookup("Bilbo") ?? 0) == 12
+    assert (table.lookup("Smaug") ?? 0) == 0
+}
+
+test "a closure as a parameter" {
+    let hurt = damage_all(party()) { m => m.strength }
+    assert total_hitpoints(hurt) == 6 + 12
+}
