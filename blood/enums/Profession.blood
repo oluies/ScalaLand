@@ -5,9 +5,13 @@ namespace scalaland.enums
 pub enum Profession { Thief, Warrior, Wizard }
 
 /// Scala: `Profession.values`.
-pub fn Profession.values() -> Vec<Profession> { [.Thief, .Warrior, .Wizard] }
+pub fn Profession.values() -> Vec<Profession> {
+    [.Thief, .Warrior, .Wizard]
+}
 
-pub fn Profession.climb(p: Profession, strength: i64) -> i64 needs { DieRoll } {
+pub fn Profession.climb(p: Profession, strength: i64) -> i64
+    needs { DieRoll }
+{
     match p {
         .Thief => strength + DieRoll.roll(1),
         .Warrior => DieRoll.roll(1),
@@ -15,17 +19,27 @@ pub fn Profession.climb(p: Profession, strength: i64) -> i64 needs { DieRoll } {
     }
 }
 
-pub fn Profession.weaponAttack(p: Profession, myStrength: i64, foeStrength: i64) -> i64 needs { DieRoll } {
+pub fn Profession.weaponAttack(
+    p: Profession,
+    myStrength: i64,
+    foeStrength: i64,
+) -> i64 needs { DieRoll } {
+    let diff = myStrength - foeStrength
     match p {
-        .Warrior => std.num.max((myStrength - foeStrength) / 2 + DieRoll.roll(2), 0),
-        .Thief => std.num.max((myStrength - foeStrength) / 3 + DieRoll.roll(1), 0),
+        .Warrior => std.num.max(diff / 2 + DieRoll.roll(2), 0),
+        .Thief => std.num.max(diff / 3 + DieRoll.roll(1), 0),
         .Wizard => 0,
     }
 }
 
-pub fn Profession.magicAttack(p: Profession, myWisdom: i64, foeWisdom: i64) -> i64 needs { DieRoll } {
+pub fn Profession.magicAttack(
+    p: Profession,
+    myWisdom: i64,
+    foeWisdom: i64,
+) -> i64 needs { DieRoll } {
+    let diff = myWisdom - foeWisdom
     match p {
-        .Wizard => std.num.max((myWisdom - foeWisdom) / 2 + DieRoll.roll(2), 0),
+        .Wizard => std.num.max(diff / 2 + DieRoll.roll(2), 0),
         .Thief | .Warrior => 0,
     }
 }

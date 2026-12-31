@@ -97,7 +97,11 @@ README.md                         # new section only
 **Structure Decision**: one Blood package under `blood/`, one directory and
 namespace per chapter. `enum` and `trait` are keywords, so those two namespaces are
 plural (`enums`, `traits`); the other two keep their Scala suffix. The spike confirmed that Blood accepts
-UpperCamel file names and that a directory need not match its namespace.
+UpperCamel file names and that a directory need not match its namespace
+(`other/B.blood` holding `namespace spike.elsewhere` compiled in the scratch
+project). Code and comments are wrapped at 72 columns, because the book quotes
+the files as they are and a Kindle cannot scroll sideways; a signature may break
+before `needs`, `fails` and `requires`.
 
 ## Phases
 

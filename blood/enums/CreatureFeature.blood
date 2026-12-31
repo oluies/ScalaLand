@@ -1,6 +1,7 @@
 namespace scalaland.enums
 
-/// Scala: `enum CreatureFeature`. `Hash` is derived because the feature is a map key.
+/// Scala: `enum CreatureFeature`.
+/// `Hash` is derived because the feature is a map key.
 @derive(Copy, Eq, Hash, Show)
 pub enum CreatureFeature { Strength, Wisdom, Charisma }
 
@@ -16,10 +17,12 @@ pub struct CreatureFeatureSet {
 // Scala: `override def toString`.
 impl std.Show for CreatureFeatureSet {
     fn show(x: CreatureFeatureSet, mut s: str) {
-        s.push("(strength: ${x.strength}, wisdom: ${x.wisdom}, charisma: ${x.charisma}) hitpoints ${x.hitpoints}")
+        s.push("(strength: ${x.strength}, wisdom: ${x.wisdom}, ")
+        s.push("charisma: ${x.charisma}) hitpoints ${x.hitpoints}")
     }
 }
 
 /// Scala: `class DeathException(msg: String) extends Exception(msg)`.
-/// Blood has no exceptions; a failure is a value named in a function's `fails` clause.
+/// Blood has no exceptions; a failure is a value that a function
+/// names in its `fails` clause.
 pub struct Death { msg: str }

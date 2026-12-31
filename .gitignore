@@ -7,3 +7,5 @@ project/project/
 .idea/
 *.iml
 .DS_Store
+# roborev snapshots
+/.roborev/

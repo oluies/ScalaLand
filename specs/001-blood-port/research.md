@@ -47,7 +47,7 @@ in by the spike (Constitution IV).
 - **Decision**: `DieRoll` is our own service with `roll(no_dice)`, a `DieRoll.Live` layer over `std` randomness and a `DieRoll.Fixed` layer for tests. Functions that roll get `needs { DieRoll }`.
 - **Rationale**: this is what `math.random()` hides in Scala, and it is the feature Blood's README leads with.
 - **Open**: exact `std` random API (`blood map --sig 'std.*rand*'`); whether a stateful fixed layer (a sequence of rolls) is needed or a constant suffices. Enum methods that roll cannot be trait/impl methods, since those are pure; plain `fn Race.f` with `needs` is expected to work.
-- **Confirmed**: yes. `pub service DieRoll default DieRoll.Live { fn sum(noDice: i64) -> i64; }`, a `Live` layer with `needs { std.sys.Random }` using `std.rand.below(6)`, a stateless `Fixed` layer (every die shows 3), and a free `DieRoll.roll` carrying `requires noDice > 0`. Enum methods that roll are plain functions with `needs { DieRoll }`. `std.rand.below` can fail with `std.os.Errno`; `Live` falls back to a die showing 1, and says so. Tests must `provide` a layer even though the service has a default.
+- **Confirmed**: yes. `pub service DieRoll default DieRoll.Live { fn sum(noDice: i64) -> i64; }`, a `Live` layer with `needs { std.sys.Random }` using `std.rand.below(6)`, a stateless `Fixed` layer (every die shows 3), and a free `DieRoll.roll` carrying `requires noDice > 0`. Enum methods that roll are plain functions with `needs { DieRoll }`. `std.rand.below` can fail with `std.os.Errno`; `Live` falls back to a die showing 1, and says so. Tests must `provide` a layer even though the service has a default: a test calling a `needs { S }` function without `provide` is refused with `service_wiring` (checked in the scratch project).
 
 ### D7. `Map[CreatureFeature, Int]` and `List[MagicalItem]`
 
@@ -67,7 +67,7 @@ in by the spike (Constitution IV).
 - **Documented**: `pub service BattleSystem default BattleSystem.Default { fn damage(a: Strength, d: Strength) -> i64; }`, `pub layer BattleSystem.Brutal: BattleSystem { .. }`, `provide { BattleSystem.Brutal } { .. }`. `main` gets the default without `provide`; tests write `provide`.
 - **Decision**: `attack(target)(using bs)` becomes `fn Avatar.attack(a, target) -> Avatar needs { BattleSystem }`.
 - **Open**: `default` is itself a reserved word in the declaration; the layer may need the name `Standard`. The Scala test "Default given applies" has no `provide` in Scala; in Blood the test must provide the default layer explicitly. Note as a difference, not a gap.
-- **Confirmed**: yes in the scratch project: `service ... default X.Standard`, a second layer, `provide { BattleSystem.Brutal } { .. }`. A layer named `Default` was not tried.
+- **Confirmed**: func test 14 ("Default given applies") therefore has to write `provide { BattleSystem.Standard }`; the default only reaches `main`. Yes in the scratch project: `service ... default X.Standard`, a second layer, `provide { BattleSystem.Brutal } { .. }`. A layer named `Default` was not tried.
 
 ### D10. Type class `Attackable[A]`
 
