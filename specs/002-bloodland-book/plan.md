@@ -16,7 +16,7 @@ packages, feature `003-blood-chapter-code` for chapters with no Scala original.
 
 **Language/Version**: DocBook 5.2 XML (the RustLand root still says 5.0; this volume starts at 5.2), Python 3 standard library for scripts, Bash for build scripts.
 
-**Primary Dependencies**: `xmllint`, `xsltproc`, `docbook-xsl-ns` including its `epub3` stylesheets, `po4a` (all installed). To install: `epubcheck`, Kindle Previewer. Translation uses the existing `scripts/translate.py` (Anthropic Batch API or local Ollama), which first needs to be able to read `po-blood/` (T017a).
+**Primary Dependencies**: `xmllint`, `xsltproc`, `docbook-xsl-ns` including its `epub3` stylesheets, `po4a` (all installed). To install: `epubcheck`, Kindle Previewer. Translation uses the existing `scripts/translate.py` against a local Ollama model (the authors' choice), driven by `scripts/translate-bloodland.sh`, which points it at `po-blood/`.
 
 **Storage**: files; translation catalogues in `po-blood/`.
 
@@ -45,7 +45,7 @@ packages, feature `003-blood-chapter-code` for chapters with no Scala original.
 | V. Every listing compiles | Pass | Listings are generated from tested files by `sync-blood-listings.py`; `--check` fails on drift |
 | VI. Swedish is the single prose source | Pass | po4a from the flattened Swedish XML; a check that every listing in the translated XML is byte-identical to the Swedish one (T019), since `po-restore-code.py --check` ignores string literals |
 | VII. Record the Blood version | Pass | The volume's preface states the Blood version it was checked against, read from the code repo |
-| VIII. Scala build untouched | Pass | Work is in `../ScalaBook`, in new files, plus four shared files: `scripts/book/check-ids.py` (the volume added to its roots), `.gitignore`, `README.md` (T027) and, if T017a goes that way, `scripts/translate.py`. The other volumes' sources, catalogues and outputs do not change |
+| VIII. Scala build untouched | Pass | Work is in `../ScalaBook`, in new files, plus four shared files: `scripts/book/check-ids.py` (the volume added to its roots), `.gitignore`, `README.md` (T027) and `scripts/translate.py` (three environment variables for another catalogue, glossary and subject; and rule 1 of its prompt now says "identifiers" where it said "Scala identifiers", which applies to every volume). The other volumes' sources, catalogues and outputs do not change |
 
 No violations; Complexity Tracking is empty.
 

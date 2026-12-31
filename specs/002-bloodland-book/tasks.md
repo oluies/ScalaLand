@@ -71,7 +71,7 @@ description: "Task list for the BloodLand book volume"
 - [ ] T022 [P] [US4] Add covers epub/cover-{sv,en,uk}.jpg (placeholder until the authors supply art) and per-language titles
 - [x] T023 [US4] Build all three with `scripts/build-bloodland-epub.sh all`, run epubcheck on each, and inspect metadata (authors in order, language, identifier)
 - [ ] T024 [US4] Check each file in Kindle Previewer, including Cyrillic in headings and contents
-- [ ] T025 [US4] Write the upload checklist for the authors (KDP fields per language, files, what the tooling does not do) in BLOODLAND_PLAN.md
+- [x] T025 [US4] Write the upload checklist for the authors (KDP fields per language, files, what the tooling does not do) in BLOODLAND_PLAN.md
 
 ## Phase 7: Polish
 
@@ -95,10 +95,11 @@ description: "Task list for the BloodLand book volume"
   - T019's checks are built as `scripts/book/check-blood-editions.py` and run from the gate: listings byte-identical to the Swedish, language code, authors, completeness.
   - T018 done: 229 prose entries per language translated with `gemma4:31b`, about 20 minutes per language. Machine translation, not read by a person.
   - The model added markup of its own in 29 of the 458 translated passages (glossary terms in angle brackets such as `<Avatar>`, extra `<code>` and `<emphasis>`), which made the English XML unparseable. `scripts/book/repair-blood-po.py --retranslate` redid them with the allowed tags listed in the instruction; all 29 came out right. The edition check now also requires the same tags as the source and valid DocBook, which it did not at first.
-  - T019 and T023 done: all three EPUBs build and pass epubcheck 5.4.0; each has its own identifier, the right language code, a translated title page and contents, and the three authors in order. Book commits `26203c6`, `034a8f9` and the one after.
-  - Open: T020 and T021 (a person's read of the English and the Ukrainian), T022 (covers), T024 (Kindle Previewer), T025 (upload checklist), T002a (Ukrainian distribution).
+  - T019 and T023 done: all three EPUBs build and pass epubcheck 5.4.0; each has its own identifier, the right language code, a translated title page and contents, and the three authors in order. Book commits `26203c6`, `034a8f9`, `e2a74be`, `972ed4f`. The first build left chapter 10's title as the Swedish "Tester" in both translations; that is fixed, and the edition check now fails on prose whose translation equals the Swedish and on a `dc:language` in the built package that differs from the edition's language.
+  - T025 done: the upload checklist is the section "Uppladdning till KDP" in `../ScalaBook-bloodland/BLOODLAND_PLAN.md`.
+  - Open: T020 and T021 (a person's read of the English and the Ukrainian), T022 (covers), T024 (Kindle Previewer), T002a (Ukrainian distribution).
 - The listing gate needs `SCALALAND_DIR` pointing at a checkout that has `blood/`. That code is on `session/brazen-dunlin-42l7` only, so the book branch cannot merge before this one.
-- `scripts/book/check-ids.py` in ScalaBook gained `bloodland.xml` in its list of roots. That is the only existing file changed there besides `.gitignore`.
+- Existing ScalaBook files changed, besides `.gitignore`: `scripts/book/check-ids.py` gained `bloodland.xml` in its list of roots, and `scripts/translate.py` gained three environment variables. With none of them set it reads the Scala book's catalogue as before; the one change that reaches every volume is rule 1 of its prompt, which now says "identifiers" instead of "Scala identifiers".
 
 ## Dependencies & Execution Order
 

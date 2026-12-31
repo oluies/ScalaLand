@@ -34,7 +34,7 @@
 
 ## Phase 5: English and Ukrainian
 
-- po4a into `po-blood/{en,uk}.po`, with Blood terms in the volume's own `po-blood/glossary.md`. `translate.py` cannot read `po-blood/` yet and needs a catalogue-directory option first (T017a). A check that every listing in the translated XML is byte-identical to the Swedish one keeps code the same across languages (T019); `po-restore-code.py` repairs most drift but does not enforce identity.
+- po4a into `po-blood/{en,uk}.po`, with Blood terms in the volume's own `po-blood/glossary.md`. `scripts/translate-bloodland.sh` runs the chain; it points `translate.py` at `po-blood/` through three environment variables. A check that every listing in the translated XML is byte-identical to the Swedish one keeps code the same across languages (T019); `po-restore-code.py` repairs most drift but does not enforce identity.
 
 ## Phase 6: Kindle
 
@@ -50,7 +50,7 @@
 - Decided 2026-12-31: merge gates are scoped per repository, with the code branch merging first (constitution 1.1.0), and Blood code for chapters with no Scala original is feature `specs/003-blood-chapter-code`.
 - Phase 4 done except an author's read: the chapter order was accepted on 2026-12-31 and all eleven chapters are written in Swedish, with every listing pulled from the code, except four that the compiler must refuse, which are written in the chapters and checked by compiling them. Five chapters use code written for the book (feature 003: `blood/intro`, `basics`, `ownership`, `collections`, `testing`); all Blood tests are green. The Swedish EPUB passes epubcheck; nobody has looked at it in Kindle Previewer.
 - Phase 5 done as machine translation: English and Ukrainian were translated on this machine with a local model (the authors chose Ollama), and nobody has read them yet.
-- Phase 6 partly done: all three EPUBs build and pass epubcheck. Not done: covers, a look in Kindle Previewer, and the upload checklist.
+- Phase 6 partly done: all three EPUBs build and pass epubcheck. The upload checklist is written (`../ScalaBook-bloodland/BLOODLAND_PLAN.md`). Not done: covers and a look in Kindle Previewer.
 - Open for the authors: a read of each edition, and how the Ukrainian edition is distributed (see Known gaps), which has to be answered before anything Ukrainian is published.
 
 ## Mappings (see research.md for which are confirmed)

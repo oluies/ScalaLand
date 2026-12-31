@@ -28,9 +28,10 @@ Looked at on 2026-12-31 in `../ScalaBook` (branch `docbook-5.2`): `RUSTLAND_PLAN
 
 ### R4. Translation
 
-- **Decision**: po4a over the flattened Swedish XML into `po-blood/`, languages `en` and `uk` only. Translate with `scripts/translate.py` once it can read `po-blood/` (T017a), then `po-restore-code.py --apply`, then review.
+- **Decision**: po4a over the flattened Swedish XML into `po-blood/`, languages `en` and `uk` only. Translate with `scripts/translate-bloodland.sh`, which runs po4a, the prefill, `scripts/translate.py` against `po-blood/`, the markup repair and `po-restore-code.py`; then review.
 - **Note**: po4a extracts `programlisting` content as messages marked `no-wrap`; code must be copied unchanged. The restore script repairs most drift but leaves string literals alone, so identity is enforced by comparing the listings in the translated XML with the Swedish ones (T019).
-- **Open**: which backend. The cloud backend sends the book text to an API and needs a key; Ollama runs locally. The authors choose.
+- **Decided 2026-12-31**: the authors chose the local backend. The run used `gemma4:31b` through Ollama, so the text stayed on the machine.
+- **Found in the run**: the model adds markup of its own in about 6% of passages and left one heading untranslated. Both are now caught by `scripts/book/check-blood-editions.py`, and the first is repaired by `scripts/book/repair-blood-po.py`.
 - **Open**: compiler output in `<screen>` stays English in all editions (spec edge case); this also answers `RUSTLAND_PLAN.md` open question 2 for this volume.
 
 ### R5. EPUB for Kindle
