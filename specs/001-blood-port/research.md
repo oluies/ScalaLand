@@ -1,9 +1,9 @@
 # Research: Blood port
 
-Sources read on 2026-12-31, all from `anomalyco/blood` at v0.0.28: `README.md`,
+Sources read on 2026-12-31 from the `dev` branch of `anomalyco/blood` (its skill says it matches the v0.0.28 snapshot): `README.md`,
 `skills/blood/SKILL.md`, `skills/blood/references/language.md`,
 `skills/blood/examples/tour.blood`, `docs/guide/{language,effects,testing}.md`.
-Nothing here has been run through the compiler yet. The "Confirmed" lines are filled
+Nothing here has been run through the compiler yet. Once Blood is installed, `blood guide`, `blood map` and `blood show` from the installed binary are the authority, not these copies. The "Confirmed" lines are filled
 in by the spike (Constitution IV).
 
 ## Decisions
@@ -37,6 +37,7 @@ in by the spike (Constitution IV).
 
 - **Documented**: `fn f() -> T fails { Death }`, `fail Death { name }`; tests use `?` or `catch { Death { .. } => .. }`. `requires cond` on free functions traps, blaming the caller. Refined types trap at the constructor; `T.check(n)` returns an `Option`.
 - **Decision**: `DeathException` becomes a failure `Death`, because the Scala test observes it. `require` in `DieRoll.roll` and the stat constructors becomes `requires` or a refinement; where a test must observe the refusal, use the `check` form or a declared failure.
+- **Constraint**: `requires` and `ensures` are documented as unsupported on service and layer operations and on trait/impl methods. `DieRoll.roll` is a service operation (D6), so the `noDice > 0` check goes in a free wrapper function with `requires`, or becomes a declared failure.
 - **Open**: can a test observe a trap? If not, "Hitpoints requires a positive value" tests `Hitpoints.check(0)` is `.None`.
 - **Confirmed**: —
 
@@ -57,7 +58,7 @@ in by the spike (Constitution IV).
 ### D8. Opaque types
 
 - **Documented**: `type Percent = u64 where self <= 100`.
-- **Open**: is a refined alias nominal? If `Strength` and `Wisdom` are interchangeable, use `pub struct Strength { priv value: u64 }` with `Strength.new`.
+- **Open**: is a refined alias nominal? If `Strength` and `Wisdom` are interchangeable, use `pub struct Strength { priv value: i64 }` with `Strength.new`. The base type is `i64` either way (D12), with the refinement `self >= 0` (`self >= 1` for `Hitpoints`).
 - **Note**: arithmetic operators cannot be overloaded, so `Strength + Int` and `Hitpoints - damage` become named methods (`plus`, `minus`). That is a gap for the list.
 - **Confirmed**: —
 

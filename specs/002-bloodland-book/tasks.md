@@ -17,7 +17,8 @@ description: "Task list for the BloodLand book volume"
 ## Phase 1: Setup
 
 - [ ] T001 Create a branch in ../ScalaBook for the volume, from the branch the authors name (currently `docbook-5.2`)
-- [ ] T002 [P] Check KDP's supported languages for Kindle eBooks for Swedish, English and Ukrainian and record the answer in specs/002-bloodland-book/research.md (R6)
+- [x] T002 [P] Check KDP's supported languages for Kindle eBooks for Swedish, English and Ukrainian and record the answer in specs/002-bloodland-book/research.md (R6). Done: Ukrainian is paperback and hardcover only
+- [ ] T002a Get the authors' decision on how the Ukrainian edition is distributed (research.md R6, options a–d) and adjust US4 to it
 - [ ] T003 [P] Install `epubcheck` (and Kindle Previewer, by the authors) after go-ahead; note versions in specs/002-bloodland-book/quickstart.md
 
 ## Phase 2: Foundational

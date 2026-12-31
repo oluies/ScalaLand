@@ -144,5 +144,5 @@ Kindle Previewer with cover, working table of contents and correct language.
 - Working title "BloodLand"; the final title per language is the authors' call before publishing.
 - A cover image exists or will be supplied by the authors; a placeholder is used until then.
 - Translation is machine-assisted with the existing scripts and reviewed by the authors.
-- Kindle Direct Publishing accepts Swedish, English and Ukrainian; this is to be verified early.
+- Kindle Direct Publishing accepts Swedish and English for Kindle eBooks. It lists Ukrainian for paperback and hardcover only (checked 2026-12-31), so the Ukrainian edition is built and validated as an e-book file but its distribution channel is an open decision for the authors.
 - No PDF edition is required, though the existing PDF chain may be reused for proofreading.

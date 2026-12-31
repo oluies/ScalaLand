@@ -48,12 +48,13 @@
 - `throw DeathException` and `require` → `fails { Death }`, or `requires` clauses.
 - `given` / `using BattleSystem` → `service` + `layer` + `provide`. This is the closest match in the port.
 - `DieRoll` on `math.random` → `needs` on a random service, seeded in tests.
-- `opaque type Strength = Int` → `type Strength = u64 where ...` if nominal, otherwise single-field structs.
+- `opaque type Strength = Int` → `type Strength = i64 where ...` if nominal, otherwise single-field structs.
 - `Attackable[A]` with given instances → `trait` + `impl`. I have not seen this syntax yet.
 - Trait parameters and `sealed trait` + classes → enum or struct values, since Blood has no inheritance.
 
 ## Known gaps
 
+- KDP lists Ukrainian for paperback and hardcover only, not Kindle eBooks (checked 2026-12-31). The Ukrainian EPUB is still built; how it is distributed is the authors' decision (see `specs/002-bloodland-book/research.md`, R6).
 - Match types with `inline` (`Ability.perform`) probably have no equivalent. Port as separate functions and say so in the book.
 - Namespaces named `enum` or `trait` likely collide with keywords.
-- `Int` becomes `i64` or `u64`, and subtraction that relied on `.max(0)` needs care with unsigned types.
+- `Int` becomes `i64` throughout, so subtraction followed by `.max(0)` keeps its meaning.

@@ -34,14 +34,17 @@ Looked at on 2026-12-31 in `../ScalaBook` (branch `docbook-5.2`): `RUSTLAND_PLAN
 
 ### R5. EPUB for Kindle
 
-- **Decision**: DocBook XSL `epub3` stylesheets with a small customization layer and CSS, zipped per the EPUB rules (`mimetype` first, stored), validated with `epubcheck`. KDP accepts EPUB uploads; no MOBI or `kindlegen`.
+- **Decision**: DocBook XSL `epub3` stylesheets with a small customization layer and CSS, zipped per the EPUB rules (`mimetype` first, stored), validated with `epubcheck`. KDP's help pages list EPUB among accepted upload formats (checked by web search 2026-12-31; confirm on the upload page); no `kindlegen`.
 - **Rationale**: stays in the toolchain already used for HTML and PDF. `docbook-xsl-ns/epub3` is installed.
 - **Alternatives**: pandoc from DocBook (not installed, loses DocBook structure); Calibre `ebook-convert` (not installed).
 - **Open**: whether the epub3 stylesheets take DocBook 5.2 input without complaint; code block CSS for narrow screens (wrap with a hanging indent versus horizontal scroll, which Kindle does not offer); embedding a monospace font with Cyrillic coverage for comments in listings.
 
 ### R6. Languages on KDP
 
-- **Open, check first**: KDP's list of supported languages for Kindle eBooks must include Swedish, English and Ukrainian. If Ukrainian is not accepted, the Ukrainian edition can still be built and distributed elsewhere, and the authors decide.
+- **Checked 2026-12-31** on KDP's "Book Supported Languages" help page (`kdp.amazon.com/en_US/help/topic/G200673300`): Swedish and English are listed without restriction. Ukrainian is listed as "(paperback and hardcover only)". The same page says eBook content in an unsupported language "won't display properly on Kindle devices and will be removed from sale".
+- **Consequence**: the Swedish and English editions can go to Kindle. The Ukrainian edition cannot be sold as a Kindle eBook through KDP today.
+- **Options for Ukrainian, authors decide**: (a) build the EPUB anyway and distribute it outside KDP (own site, Google Play Books, Kobo; each to be checked); (b) a KDP paperback, which needs a print PDF from the existing FOP chain with a Cyrillic font; (c) both; (d) wait and re-check the list.
+- **Decision until then**: build and validate all three EPUBs; treat "Kindle" as sv and en only.
 
 ### R7. Authors and titles
 
