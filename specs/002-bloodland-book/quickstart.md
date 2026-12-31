@@ -22,13 +22,10 @@ scripts/build-bloodland-epub.sh sv         # build/epub/bloodland-sv.epub
 Translate, after the Swedish text is stable:
 
 ```sh
-xmllint --xinclude src/main/resources/bloodland.xml > src/main/resources/bloodland.flat.xml
-po4a po4a-blood.cfg
 export PATH="/opt/homebrew/bin:$PATH"            # ollama
 ollama serve &                                 # local model server; the text stays on this machine
 BLOODLAND_PYTHON=.venv/bin/python scripts/translate-bloodland.sh   # po4a, prefill, translate en and uk, regenerate XML
-.venv/bin/python scripts/po-restore-code.py --apply po-blood/en.po po-blood/uk.po
-po4a po4a-blood.cfg
+scripts/book/check-blood-volume.sh               # now also checks the translated editions
 scripts/build-bloodland-epub.sh all
 ```
 
