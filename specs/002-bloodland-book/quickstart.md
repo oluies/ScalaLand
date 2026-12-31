@@ -23,11 +23,11 @@ Translate, after the Swedish text is stable:
 
 ```sh
 brew install po4a ollama                       # once
-ollama pull gemma4:31b                         # once, 19 GB
 export PATH="/opt/homebrew/bin:$PATH"          # ollama
 # A python with polib. The worktree has no .venv of its own; the main checkout has.
 export BLOODLAND_PYTHON="$HOME/projects/ScalaBook/.venv/bin/python"
 ollama serve &                                 # local model server; the text stays on this machine
+ollama pull gemma4:31b                         # once, 19 GB; needs the server running
 scripts/translate-bloodland.sh                 # po4a, prefill, translate en and uk, repair markup, regenerate XML
 scripts/book/check-blood-volume.sh             # also checks the translated editions
 scripts/build-bloodland-epub.sh all
