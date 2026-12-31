@@ -1,0 +1,54 @@
+namespace scalaland.enums
+
+/// Scala: `case class Avatar`.
+pub struct Avatar {
+    name: str,
+    race: Race,
+    profession: Profession,
+    features: CreatureFeatureSet,
+    items: MagicalItemList = MagicalItemList {},
+}
+
+pub fn Avatar.strength(a: Avatar) -> i64 { a.features.strength + a.items.calculateModifier(.Strength) }
+pub fn Avatar.wisdom(a: Avatar) -> i64 { a.features.wisdom + a.items.calculateModifier(.Wisdom) }
+pub fn Avatar.charisma(a: Avatar) -> i64 { a.features.charisma + a.items.calculateModifier(.Charisma) }
+pub fn Avatar.hitpoints(a: Avatar) -> i64 { a.features.hitpoints }
+
+// Scala: `copy(features = features.copy(strength = s))`.
+// `a` is only borrowed, so the fields that are kept are cloned: `..a.clone()`.
+pub fn Avatar.withStrength(a: Avatar, s: i64) -> Avatar {
+    Avatar { features: CreatureFeatureSet { strength: s, ..a.features }, ..a.clone() }
+}
+pub fn Avatar.withWisdom(a: Avatar, w: i64) -> Avatar {
+    Avatar { features: CreatureFeatureSet { wisdom: w, ..a.features }, ..a.clone() }
+}
+pub fn Avatar.withCharisma(a: Avatar, c: i64) -> Avatar {
+    Avatar { features: CreatureFeatureSet { charisma: c, ..a.features }, ..a.clone() }
+}
+
+/// Scala: `throw new DeathException(s"$name died!")`.
+pub fn Avatar.withHitpoints(a: Avatar, h: i64) -> Avatar fails { Death } {
+    if h > 0 {
+        Avatar { features: CreatureFeatureSet { hitpoints: h, ..a.features }, ..a.clone() }
+    } else {
+        fail Death { msg: "${a.name} died!" }
+    }
+}
+
+pub fn Avatar.addItem(a: Avatar, move item: MagicalItem) -> Avatar {
+    Avatar { items: a.items.add(move item), ..a.clone() }
+}
+
+pub fn Avatar.climb(a: Avatar) -> i64 needs { DieRoll } { a.profession.climb(a.strength()) }
+
+// Scala: `override def toString`.
+impl std.Show for Avatar {
+    fn show(x: Avatar, mut s: str) {
+        s.push("Avatar: ${x.name}\n  ${x.race} ${x.profession}\n  ${x.features}\n${x.items}")
+    }
+}
+
+/// Scala: `object Avatar { def apply(name, race, profession) }`.
+pub fn Avatar.new(name: str, race: Race, profession: Profession) -> Avatar needs { DieRoll } {
+    Avatar { name: name.clone(), race, profession, features: race.generateFeatures() }
+}

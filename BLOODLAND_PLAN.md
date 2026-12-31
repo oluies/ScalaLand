@@ -41,15 +41,21 @@
 - DocBook to EPUB 3 per language, with cover, metadata, `xml:lang` and a navigation document, validated with epubcheck and looked at in Kindle Previewer.
 - To install: epubcheck and Kindle Previewer. To verify: the DocBook epub3 stylesheets are present, code listings wrap acceptably on a narrow screen, and KDP accepts Ukrainian as a book language.
 
-## Mappings to verify in the spike
+## Status (2026-12-31)
+
+- Phase 1 done: Spec Kit artifacts in `specs/001-blood-port` and `specs/002-bloodland-book`.
+- Phase 2, code half, done: Blood 0.0.28 installed and pinned; `blood/enums/` ports the enum chapter with 6 of 6 tests green. Findings are in `specs/001-blood-port/research.md`.
+- Next: the Swedish enum chapter in `../ScalaBook`, then trait, func and generic.
+
+## Mappings (see research.md for which are confirmed)
 
 - `enum` with methods and `match` → `enum`, `fn Race.f`, exhaustive `match`.
 - `case class` and `copy(...)` → `struct` and `T { field, ..old }`; `toString` → a `Show` impl.
 - `throw DeathException` and `require` → `fails { Death }`, or `requires` clauses.
 - `given` / `using BattleSystem` → `service` + `layer` + `provide`. This is the closest match in the port.
 - `DieRoll` on `math.random` → `needs` on a random service, seeded in tests.
-- `opaque type Strength = Int` → `type Strength = i64 where ...` if nominal, otherwise single-field structs.
-- `Attackable[A]` with given instances → `trait` + `impl`. I have not seen this syntax yet.
+- `opaque type Strength = Int` → single-field structs. Refined aliases (`type Strength = i64 where ...`) turned out not to be distinct types.
+- `Attackable[A]` with given instances → `trait` + `impl Attackable for Avatar`, confirmed in a scratch project.
 - Trait parameters and `sealed trait` + classes → enum or struct values, since Blood has no inheritance.
 
 ## Known gaps

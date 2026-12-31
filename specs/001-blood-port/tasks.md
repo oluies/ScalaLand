@@ -16,14 +16,14 @@ description: "Task list for the Blood port of the Scala 3 chapters"
 
 ## Phase 1: Setup
 
-- [ ] T001 Get the authors' go-ahead, then install the latest Blood release with the official installer after reading it, and record `blood --version` in specs/001-blood-port/research.md (D1)
-- [ ] T002 Create the package with `blood new` in blood/ and adjust blood/package.blood (library, name `scalaland`, recorded Blood version)
-- [ ] T003 [P] Add Blood's store and build outputs to .gitignore, after seeing what `blood new` and `blood test` create
+- [x] T001 Get the authors' go-ahead, then install the latest Blood release with the official installer after reading it, and record `blood --version` in specs/001-blood-port/research.md (D1)
+- [x] T002 Create the package with `blood new` in blood/ and adjust blood/package.blood (library, name `scalaland`, recorded Blood version)
+- [x] T003 [P] Add Blood's store and build outputs to .gitignore, after seeing what `blood new` and `blood test` create
 
 ## Phase 2: Foundational (syntax questions that block every chapter)
 
-- [ ] T004 Answer the open questions in specs/001-blood-port/research.md that need only the toolchain: user `trait`/`impl` syntax (D10), custom `Show` (D3), std random API (D6), whether a refined `type` alias is nominal (D8), integer `max` (D12), file-name and namespace rules (plan.md, Structure Decision), whether a test can observe a trap (D5). Use `blood guide`, `blood map --sig`, `blood show --docs` and throwaway files in the scratchpad; write each answer under "Confirmed"
-- [ ] T005 Correct specs/001-blood-port/plan.md (structure, names) and specs/001-blood-port/contracts/test-map.md for what T004 found
+- [x] T004 Answer the open questions in specs/001-blood-port/research.md that need only the toolchain: user `trait`/`impl` syntax (D10), custom `Show` (D3), std random API (D6), whether a refined `type` alias is nominal (D8), integer `max` (D12), file-name and namespace rules (plan.md, Structure Decision), whether a test can observe a trap (D5). Use `blood guide`, `blood map --sig`, `blood show --docs` and throwaway files in the scratchpad; write each answer under "Confirmed"
+- [x] T005 Correct specs/001-blood-port/plan.md (structure, names) and specs/001-blood-port/contracts/test-map.md for what T004 found
 
 **Checkpoint**: the mappings the enum chapter needs are confirmed by the compiler.
 
@@ -33,15 +33,15 @@ description: "Task list for the Blood port of the Scala 3 chapters"
 
 **Independent Test**: `blood test` in blood/ runs the six enums tests and all pass, twice in a row.
 
-- [ ] T006 [US1] Write the six tests from contracts/test-map.md (1–6) in blood/enums/Avatar_tests.blood, with a fixed dice layer; they fail to compile until the types exist
-- [ ] T007 [P] [US1] Port CreatureFeature, CreatureFeatureSet and Death in blood/enums/CreatureFeature.blood
-- [ ] T008 [P] [US1] Port the DieRoll service with Live and Fixed layers in blood/enums/DieRoll.blood
-- [ ] T009 [US1] Port Race with generateFeatures in blood/enums/Race.blood (needs T007, T008)
-- [ ] T010 [US1] Port Profession with climb, weaponAttack, magicAttack in blood/enums/Profession.blood (needs T008)
-- [ ] T011 [P] [US1] Port MagicalItem and MagicalItemList in blood/enums/MagicalItem.blood (needs T007)
-- [ ] T012 [US1] Port Avatar with the factory, derived stats, withX and addItem in blood/enums/Avatar.blood
-- [ ] T013 [US1] Get `blood check`, `blood lint` and `blood test` green for blood/enums/
-- [ ] T014 [US1] Write the spike's findings into specs/001-blood-port/research.md (Confirmed lines, gap table) and update BLOODLAND_PLAN.md where a mapping turned out different
+- [x] T006 [US1] Write the six tests from contracts/test-map.md (1–6) in blood/enums/Avatar_tests.blood, with a fixed dice layer; they fail to compile until the types exist
+- [x] T007 [P] [US1] Port CreatureFeature, CreatureFeatureSet and Death in blood/enums/CreatureFeature.blood
+- [x] T008 [P] [US1] Port the DieRoll service with Live and Fixed layers in blood/enums/DieRoll.blood
+- [x] T009 [US1] Port Race with generateFeatures in blood/enums/Race.blood (needs T007, T008)
+- [x] T010 [US1] Port Profession with climb, weaponAttack, magicAttack in blood/enums/Profession.blood (needs T008)
+- [x] T011 [P] [US1] Port MagicalItem and MagicalItemList in blood/enums/MagicalItem.blood (needs T007)
+- [x] T012 [US1] Port Avatar with the factory, derived stats, withX and addItem in blood/enums/Avatar.blood
+- [x] T013 [US1] Get `blood check`, `blood lint` and `blood test` green for blood/enums/
+- [x] T014 [US1] Write the spike's findings into specs/001-blood-port/research.md (Confirmed lines, gap table) and update BLOODLAND_PLAN.md where a mapping turned out different
 
 **Checkpoint**: the spike is done. Feature 002 can start its spike chapter.
 

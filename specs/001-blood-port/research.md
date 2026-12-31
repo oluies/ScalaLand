@@ -13,25 +13,25 @@ in by the spike (Constitution IV).
 - **Decision**: `anomalyco/blood`, the latest release at install time, then recorded.
 - **Rationale**: the authors chose "latest". Blood can download the version a project pins, and `blood rewrite --to X.Y.Z` migrates sources.
 - **Alternatives**: `jkindrix/blood` (a different language with the same name); freezing on v0.0.28.
-- **Confirmed**: —
+- **Confirmed**: Blood 0.0.28 installed on 2026-12-31; pinned with `toolchain: "0.0.28"` in `blood/package.blood` (`blood toolchain use`).
 
 ### D2. Enums with methods
 
 - **Documented**: `@derive(Copy, Eq, Show) pub enum Race { Elf, Dwarf }`; methods as `pub fn Race.generate_features(r: Race) -> ...`; `match r { .Elf => .., .Dwarf => .. }` is exhaustive.
 - **Open**: Blood's naming guide wants snake_case functions; Scala has `generateFeatures`. Follow Blood's linter and note the rule once.
-- **Confirmed**: —
+- **Confirmed**: yes. `@derive(Copy, Eq, Show) pub enum`, `pub fn Race.generateFeatures(r: Race)`, exhaustive `match` with `.Elf =>`, alternatives with `|`. `blood lint` accepts camelCase function and parameter names and UpperCamel file names, so the Scala names are kept; Blood's naming guide prefers snake_case, which the book should mention once.
 
 ### D3. Case classes, `copy`, `toString`
 
 - **Documented**: `pub struct Avatar { name: str, ... }`, update with `Avatar { features: f, ..a }`, defaults on fields (`items: MagicalItemList = ...` to verify for non-literal defaults). `@derive(Show)` exists; a derived enum prints `Race.Elf`, not `Elf`.
 - **Open**: how to write a custom `Show` (hand-written `impl`), needed to match the Scala `toString` text.
-- **Confirmed**: —
+- **Confirmed**: yes. `..a` moves the non-Copy fields out of `a`, which is refused for a borrowed parameter (`moved_read_param`); `copy(...)` on a borrowed value is `T { field, ..a.clone() }`. Custom text is `impl std.Show for T { fn show(x: T, mut s: str) { s.push("...") } }` and string holes use it. Derived `Show` on an enum prints `Race.Elf`, where Scala prints `Elf`. A struct default may be a struct literal (`items: MagicalItemList = MagicalItemList {}`).
 
 ### D4. Companion `apply` and factories
 
 - **Documented**: constructors are `T.new`, `T.from_*`.
 - **Decision**: `Avatar.apply(name, race, profession)` becomes `Avatar.new(...)`; `Avatar.fresh` keeps its name.
-- **Confirmed**: —
+- **Confirmed**: yes, `Avatar.new`. A bare `str` parameter is a borrow, so storing it takes `name.clone()`.
 
 ### D5. Exceptions and `require`
 
@@ -39,7 +39,7 @@ in by the spike (Constitution IV).
 - **Decision**: `DeathException` becomes a failure `Death`, because the Scala test observes it. `require` in `DieRoll.roll` and the stat constructors becomes `requires` or a refinement; where a test must observe the refusal, use the `check` form or a declared failure.
 - **Constraint**: `requires` and `ensures` are documented as unsupported on service and layer operations and on trait/impl methods. `DieRoll.roll` is a service operation (D6), so the `noDice > 0` check goes in a free wrapper function with `requires`, or becomes a declared failure.
 - **Open**: can a test observe a trap? If not, "Hitpoints requires a positive value" tests `Hitpoints.check(0)` is `.None`.
-- **Confirmed**: —
+- **Confirmed**: `fails { Death }` with `fail Death { msg }`, observed in a test with `try { f()?; "" } catch { Death { msg } => msg }`. `requires` works on a free function. A trap can be observed only with `std.test.expect_trap`, which needs the FFI capability (`std.test.TrapChild` is an `extern service`); the port does not take that capability, so trapping preconditions are not tested. Where a test must see a refusal, use a failure or `T.check`.
 
 ### D6. Dice
 
@@ -47,52 +47,66 @@ in by the spike (Constitution IV).
 - **Decision**: `DieRoll` is our own service with `roll(no_dice)`, a `DieRoll.Live` layer over `std` randomness and a `DieRoll.Fixed` layer for tests. Functions that roll get `needs { DieRoll }`.
 - **Rationale**: this is what `math.random()` hides in Scala, and it is the feature Blood's README leads with.
 - **Open**: exact `std` random API (`blood map --sig 'std.*rand*'`); whether a stateful fixed layer (a sequence of rolls) is needed or a constant suffices. Enum methods that roll cannot be trait/impl methods, since those are pure; plain `fn Race.f` with `needs` is expected to work.
-- **Confirmed**: —
+- **Confirmed**: yes. `pub service DieRoll default DieRoll.Live { fn sum(noDice: i64) -> i64; }`, a `Live` layer with `needs { std.sys.Random }` using `std.rand.below(6)`, a stateless `Fixed` layer (every die shows 3), and a free `DieRoll.roll` carrying `requires noDice > 0`. Enum methods that roll are plain functions with `needs { DieRoll }`. `std.rand.below` can fail with `std.os.Errno`; `Live` falls back to a die showing 1, and says so. Tests must `provide` a layer even though the service has a default.
 
 ### D7. `Map[CreatureFeature, Int]` and `List[MagicalItem]`
 
 - **Documented**: `Map<K, V>` needs `Eq + Hash` on `K` (`@derive(Eq, Hash)`); `Vec<T>`; `m.lookup(k) ?? 0`.
 - **Open**: `item :: items` prepends; `Vec` appends. Keep the order the `toString` test expects.
-- **Confirmed**: —
+- **Confirmed**: yes. `Map<CreatureFeature, i64>` with `@derive(Hash)` on the key, `m.lookup(k) ?? 0`, `for (k, v) in m.entries()`. There is no map literal: a test builds the map with `Map.new()` and `insert`. Prepending builds a new `Vec` with the new item first.
 
 ### D8. Opaque types
 
 - **Documented**: `type Percent = u64 where self <= 100`.
 - **Open**: is a refined alias nominal? If `Strength` and `Wisdom` are interchangeable, use `pub struct Strength { priv value: i64 }` with `Strength.new`. The base type is `i64` either way (D12), with the refinement `self >= 0` (`self >= 1` for `Hitpoints`).
 - **Note**: arithmetic operators cannot be overloaded, so `Strength + Int` and `Hitpoints - damage` become named methods (`plus`, `minus`). That is a gap for the list.
-- **Confirmed**: —
+- **Confirmed**: refined aliases are not nominal: a `Wisdom` is accepted where a `Strength` is expected (checked in the scratch project). The func chapter must use single-field structs. `Strength.check(-1)` returns `.None` for an alias; a struct needs its own constructor with a failure.
 
 ### D9. `given` / `using BattleSystem`
 
 - **Documented**: `pub service BattleSystem default BattleSystem.Default { fn damage(a: Strength, d: Strength) -> i64; }`, `pub layer BattleSystem.Brutal: BattleSystem { .. }`, `provide { BattleSystem.Brutal } { .. }`. `main` gets the default without `provide`; tests write `provide`.
 - **Decision**: `attack(target)(using bs)` becomes `fn Avatar.attack(a, target) -> Avatar needs { BattleSystem }`.
 - **Open**: `default` is itself a reserved word in the declaration; the layer may need the name `Standard`. The Scala test "Default given applies" has no `provide` in Scala; in Blood the test must provide the default layer explicitly. Note as a difference, not a gap.
-- **Confirmed**: —
+- **Confirmed**: yes in the scratch project: `service ... default X.Standard`, a second layer, `provide { BattleSystem.Brutal } { .. }`. A layer named `Default` was not tried.
 
 ### D10. Type class `Attackable[A]`
 
 - **Documented**: traits and `impl` blocks exist and are strictly pure; `fn biggest<T: std.Ord + std.Copy>(..)` shows bounds. No trait objects.
 - **Open**: declaration syntax for a user trait and its `impl` for `Avatar` and for a built-in integer; whether `impl` on a built-in type is allowed (orphan rules). `summon[Attackable[Int]]` has no direct form; the nearest is calling the trait function with an explicit type argument.
 - **Find out with**: `blood map --kind trait 'std.*'`, `blood show std.Ord`, `blood guide language`.
-- **Confirmed**: —
+- **Confirmed**: yes in the scratch project: `pub trait Attackable { fn hp(a: Self) -> i64; fn damaged(a: Self, damage: i64) -> Self; }`, `impl Attackable for Avatar { .. }`, `impl Attackable for i64 { .. }`, `fn Avatar.attack<T: Attackable>(attacker: Avatar, target: T) -> T`, method-call syntax `target.damaged(n)`. An integer literal passed to a generic parameter needs a typed binding (`let n: i64 = 10`). `summon` not tried yet.
 
 ### D11. Sealed trait with parameters, classes extending it
 
 - **Decision**: `Race("Elf", Stats.forElf)` becomes an enum `Race { Elf, Dwarf }` with `race_name` and `base_stats` functions, or a struct value per race. Choose the form closer to the Scala test, which reads `Race.Elf.raceName`.
 - **Gap**: no inheritance, no trait parameters.
-- **Confirmed**: —
+- **Confirmed**: not tried yet (traits chapter).
 
 ### D12. Numbers
 
 - **Decision**: `Int` becomes `i64` throughout, so `(a - b).max(0)` keeps its meaning. Unsigned types would trap or wrap on the subtraction.
 - **Open**: `.max` on integers versus `std.num.max(a, b)`.
-- **Confirmed**: —
+- **Confirmed**: yes, `i64` and `std.num.max(a, b)`. Integer literals take their type from the slot; `.to_i64()` converts.
 
 ### D13. CI
 
 - **Decision**: new `.github/workflows/blood.yml` on `ubuntu-latest`, path-filtered to `blood/**`, installing the recorded version from the GitHub release with SHA-256 check, then `blood check`, `blood lint`, `blood test`.
 - **Open**: Clang 16+ on the runner image; cache location `~/.cache/blood`.
-- **Confirmed**: —
+- **Confirmed**: not tried yet.
+
+## Spike result (2026-12-31, Blood 0.0.28)
+
+The enum chapter is ported in `blood/enums/`, six files for six Scala files, with six
+tests for six ScalaTest cases. `blood check`, `blood lint` and `blood test` are green,
+and a deliberately wrong assertion fails as it should. The port compiled on the first
+attempt once the scratch experiments had settled the syntax.
+
+What it means for the book: enums, exhaustive matching, structs and `copy` port almost
+line for line. The first place Blood has an opinion Scala does not is ownership
+(`..a.clone()`, `move item`, `name.clone()`), and the second is effects (`needs
+{ DieRoll }`, `fails { Death }`, `provide` in every test). Both show up in the very
+first chapter, so the book needs to introduce parameter modes and services before or
+inside it. This matches what the Rust volume found.
 
 ## Gap list (to be confirmed)
 
@@ -100,8 +114,14 @@ in by the spike (Constitution IV).
 |---|---|---|---|
 | Match type `AbilityResult[A]` + `inline` match | generic/Ability | separate functions per ability, or an enum result | expected gap |
 | Trait parameters, classes extending a sealed trait | traits/Race, Profession | enum or struct values | expected gap |
+| Opaque type aliases | func/OpaqueTypes | single-field structs; refined aliases are not distinct types | confirmed gap |
 | Operators on opaque types (`+`, `-`) | func/OpaqueTypes | named methods | expected gap |
+| Reference identity (`a ne b`) | enums test | assert the original is unchanged | confirmed difference |
+| Map literal `Map(k -> v)` | enums test | `Map.new()` and `insert` | confirmed difference |
+| `toString` of an enum case | enums | derived `Show` prints `Race.Elf` | confirmed difference |
+| Hidden randomness | enums/DieRoll | a service every caller names in `needs` | confirmed difference |
+| Observing a failed `require` in a test | enums/DieRoll | not tested; trap observation needs FFI | confirmed gap |
 | `summon[Attackable[Int]]` | generic test | explicit call | to verify |
 | Implicit default `given` in tests | func test | explicit `provide` | difference |
-| `throw` | enums/Avatar | declared failure | difference |
+| `throw` | enums/Avatar | declared failure | confirmed difference |
 | `enum` / `trait` as package names | all | `enums`, `traits` | naming |

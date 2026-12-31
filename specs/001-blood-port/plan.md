@@ -13,7 +13,7 @@ before the other three chapters start. A separate CI job checks the Blood code.
 
 ## Technical Context
 
-**Language/Version**: Blood, latest release of `anomalyco/blood` at install time (v0.0.28 on 2026-12-31), recorded in `blood/package.blood` or the file Blood uses for pinning (to verify). Scala 3.9.0 side is read-only.
+**Language/Version**: Blood, latest release of `anomalyco/blood` at install time (v0.0.28 on 2026-12-31), pinned as `toolchain: "0.0.28"` in `blood/package.blood`. Scala 3.9.0 side is read-only.
 
 **Primary Dependencies**: Blood `std` only. No packages expected.
 
@@ -96,9 +96,8 @@ README.md                         # new section only
 
 **Structure Decision**: one Blood package under `blood/`, one directory and
 namespace per chapter. `enum` and `trait` are keywords, so those two namespaces are
-plural (`enums`, `traits`); the other two keep their Scala suffix. Whether Blood
-accepts UpperCamel file names and maps directories to namespaces this way is a spike
-question; the fallback is snake_case files with the Scala name in a header comment.
+plural (`enums`, `traits`); the other two keep their Scala suffix. The spike confirmed that Blood accepts
+UpperCamel file names and that a directory need not match its namespace.
 
 ## Phases
 
