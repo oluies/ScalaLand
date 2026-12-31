@@ -12,7 +12,7 @@ export SCALALAND_DIR=/path/to/the/ScalaLand/checkout/with/blood
 ```
 
 ```sh
-brew install epubcheck                     # once; Kindle Previewer from Amazon
+brew install epubcheck                     # once (5.4.0 used); Kindle Previewer from Amazon
 scripts/book/sync-blood-listings.py        # report listing drift
 scripts/book/sync-blood-listings.py --apply
 scripts/book/check-blood-volume.sh         # all gates, changes nothing

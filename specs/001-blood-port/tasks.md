@@ -86,7 +86,7 @@ description: "Task list for the Blood port of the Scala 3 chapters"
 ## Phase 7: Polish
 
 - [ ] T030 [P] Run the tests twice and time them against SC-005 and SC-006; note the figures in specs/001-blood-port/quickstart.md
-- [ ] T031 Check specs/001-blood-port/quickstart.md by following it from a clean shell
+- [x] T031 Check specs/001-blood-port/quickstart.md by following it from a clean shell
 - [ ] T032 Re-sync BLOODLAND_PLAN.md with the finished state
 
 ## Status (2026-12-31)
@@ -94,7 +94,9 @@ description: "Task list for the Blood port of the Scala 3 chapters"
 - T001–T028 done. 19 of 19 tests green; `blood check` and `blood lint` clean.
 - T028: `.github/workflows/blood.yml` is written but has never run, because nothing is pushed.
 - T029 done: `git diff master` is empty for `build.sbt`, `project/`, `src/` and the three existing workflows, and `sbt test` reports 37 succeeded.
-- T030–T032 open: the quickstart has not been followed from a clean shell, and timings are not recorded.
+- T030 partly done: two consecutive runs give 19 of 19, and a fully cached `blood test --all-reaching` takes 0.25 s. A cold run was not timed.
+- T031 done for the run steps: `blood test`, `blood check` and `blood lint` pass from an empty environment with only `~/.blood/bin` added to PATH. The install step was run once, from a downloaded copy of the installer.
+- T032 is kept current as part of each commit.
 
 ## Dependencies & Execution Order
 

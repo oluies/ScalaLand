@@ -38,7 +38,7 @@ Looked at on 2026-12-31 in `../ScalaBook` (branch `docbook-5.2`): `RUSTLAND_PLAN
 - **Decision**: DocBook XSL `epub3` stylesheets with a small customization layer and CSS, zipped per the EPUB rules (`mimetype` first, stored), validated with `epubcheck`. KDP's help pages list EPUB among accepted upload formats (checked by web search 2026-12-31; confirm on the upload page); no `kindlegen`.
 - **Rationale**: stays in the toolchain already used for HTML and PDF. `docbook-xsl-ns/epub3` is installed.
 - **Alternatives**: pandoc from DocBook (not installed, loses DocBook structure); Calibre `ebook-convert` (not installed).
-- **Tried 2026-12-31**: the epub3 stylesheets take the DocBook 5.2 volume without complaint and produce a package with three `dc:creator` entries in document order. Not yet validated with epubcheck.
+- **Tried 2026-12-31**: the epub3 stylesheets take the DocBook 5.2 volume without complaint and produce a package with three `dc:creator` entries in document order. Validated with epubcheck 5.4.0: no errors or warnings.
 - **Open**: code block CSS for narrow screens (wrap with a hanging indent versus horizontal scroll, which Kindle does not offer); whether the device's monospace font needs replacing. Listings carry no comments, so they need no Cyrillic; inline `code` in Ukrainian prose holds identifiers only.
 
 ### R6. Languages on KDP
