@@ -1,0 +1,24 @@
+namespace scalaland.intro
+
+/// What `blood new` writes, with the greeting changed.
+pub fn greet() -> str {
+    "hello from ScalaLand\n"
+}
+
+/// Writing to the terminal is asking the world outside for something,
+/// so the function says that it needs `Stdio` and that writing can
+/// fail. In a program made with `blood new` this function is `main`;
+/// a library has no starting point, so here it has another name.
+pub fn hello() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(greet())?
+}
+
+test "greets" {
+    assert greet() == "hello from ScalaLand\n"
+}
+
+test "hello writes the greeting" {
+    provide { std.sys.Stdio.Capture } {
+        hello()?
+    }
+}
