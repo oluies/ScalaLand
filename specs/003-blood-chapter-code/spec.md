@@ -16,11 +16,11 @@ book, in the same world of avatars, races and professions. Which chapters those 
 follows from the chapter list; the current proposal names basics, collections and
 tests.
 
-### User Story 1 - A chapter that Scala has no package for can quote tested code (Priority: P1)
+### User Story 1 - A chapter that needs code beyond the four packages can quote tested code (Priority: P1)
 
-An author writing, say, the ownership chapter needs examples: a function that
-borrows an avatar, one that changes it in place, one that takes it over. The
-examples exist as Blood files with tests, and the chapter pulls its listings from
+An author writing, say, the collections chapter needs examples the ported packages
+do not have: filtering a party of avatars, summing their hitpoints, looking one up
+by name. The examples exist as Blood files with tests, and the chapter pulls its listings from
 them exactly as the ported chapters do.
 
 **Why this priority**: without it, such a chapter would have hand-typed listings,
@@ -31,7 +31,7 @@ exists, its tests pass, and the book's listing gate accepts listings drawn from 
 
 **Acceptance Scenarios**:
 
-1. **Given** a chapter in the agreed list with no Scala package, **When** its code is written, **Then** it lives in its own directory and namespace under `blood/`, apart from the four ported ones.
+1. **Given** a chapter in the agreed list that needs Blood code beyond the four ported packages, **When** its code is written, **Then** it lives in its own directory and namespace under `blood/`, apart from the four ported ones.
 2. **Given** that code, **When** the Blood tests run, **Then** every public function is exercised and every behaviour the chapter claims has a test that would fail if the claim were false.
 3. **Given** a listing marker pointing into that directory, **When** the book's listing gate runs, **Then** it resolves like any other.
 
