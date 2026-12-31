@@ -87,7 +87,7 @@ description: "Task list for the BloodLand book volume"
 - T010 (Kindle Previewer) is not done.
 - T011 done: the authors accepted the proposed chapter order on 2026-12-31 (`../ScalaBook-bloodland/BLOODLAND_PLAN.md`). The code beyond feature 001 is planned in feature 003.
 - Still open: a cover (T022).
-- 2026-12-31, later: all eleven chapters are written in Swedish (T012–T014), with listings pulled from the code, three of them `rejected` listings checked by compiling them (T005a). Book commits `59297ce`, `2abc7d3`, `874d50a`, `da3c16a`. T015 is half done: the gate passes and the Swedish EPUB is clean in epubcheck, but nobody has read it through on a device.
+- 2026-12-31, later: all eleven chapters are written in Swedish (T012–T014), with listings pulled from the code, plus three `rejected` listings written in the ownership chapter and checked by compiling them (T005a). Book commits `59297ce`, `2abc7d3`, `874d50a`, `da3c16a`. T015 is half done: the gate passes and the Swedish EPUB is clean in epubcheck, but nobody has read it through on a device.
 - Not started: translation (US3), which waits for T017a and the authors' choice of backend.
 - The listing gate needs `SCALALAND_DIR` pointing at a checkout that has `blood/`. That code is on `session/brazen-dunlin-42l7` only, so the book branch cannot merge before this one.
 - `scripts/book/check-ids.py` in ScalaBook gained `bloodland.xml` in its list of roots. That is the only existing file changed there besides `.gitignore`.
