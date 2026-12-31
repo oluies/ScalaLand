@@ -80,7 +80,7 @@ description: "Task list for the BloodLand book volume"
 
 ## Status after the spike (2026-12-31)
 
-- Done in `../ScalaBook-bloodland` (a git worktree of ScalaBook on the new local branch `bloodland`, cut from `docbook-5.2`, commits `ac792b4`, `9cf37d5`, `a4e233d`, not pushed): T001, T004–T008.
+- Done in `../ScalaBook-bloodland` (a git worktree of ScalaBook on the new local branch `bloodland`, cut from `docbook-5.2`, commits `ac792b4`, `9cf37d5`, `a4e233d`, not pushed): T001, T004, T005, T006, T007, T007a, T008 and T009. T005a is open.
 - T009 done: the Swedish EPUB passes epubcheck 5.4.0 (EPUB 3.4 rules) with no errors or warnings. The build script now runs epubcheck itself. The package lists the three authors in order, each with `file-as`, language `sv`, and a UUID of its own (T007a).
 - T003: epubcheck 5.4.0 is installed with Homebrew. Kindle Previewer is not.
 - T010 (Kindle Previewer) is not done.
