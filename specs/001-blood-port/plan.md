@@ -99,8 +99,9 @@ namespace per chapter. `enum` and `trait` are keywords, so those two namespaces 
 plural (`enums`, `traits`); the other two keep their Scala suffix. The spike confirmed that Blood accepts
 UpperCamel file names and that a directory need not match its namespace
 (`other/B.blood` holding `namespace spike.elsewhere` compiled in the scratch
-project). Code and comments are wrapped at 72 columns, because the book quotes
-the files as they are and a Kindle cannot scroll sideways; a signature may break
+project). Code is wrapped at 72 columns, because the book quotes it (with comments
+stripped) and a Kindle cannot scroll sideways; comments are wrapped at the same
+width only for consistency; a signature may break
 before `needs`, `fails` and `requires`.
 
 ## Phases

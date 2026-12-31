@@ -67,7 +67,7 @@ description: "Task list for the BloodLand book volume"
 
 - [ ] T022 [P] [US4] Add covers epub/cover-{sv,en,uk}.jpg (placeholder until the authors supply art) and per-language titles
 - [ ] T023 [US4] Build all three with `scripts/build-bloodland-epub.sh all`, run epubcheck on each, and inspect metadata (authors in order, language, identifier)
-- [ ] T024 [US4] Check each file in Kindle Previewer, including Cyrillic in headings, contents and code comments
+- [ ] T024 [US4] Check each file in Kindle Previewer, including Cyrillic in headings and contents
 - [ ] T025 [US4] Write the upload checklist for the authors (KDP fields per language, files, what the tooling does not do) in BLOODLAND_PLAN.md
 
 ## Phase 7: Polish
