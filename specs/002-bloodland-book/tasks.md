@@ -81,13 +81,13 @@ description: "Task list for the BloodLand book volume"
 
 ## Status after the spike (2026-12-31)
 
-- Done in `../ScalaBook-bloodland` (a git worktree of ScalaBook on the new local branch `bloodland`, cut from `docbook-5.2`, commits `ac792b4`, `9cf37d5`, `a4e233d`, `80a7156` (the build runs the listing gate first; the gate runs `blood check` and `blood test`), not pushed): T001, T004, T005, T006, T007, T007a, T008 and T009. T005a is open.
+- Done in `../ScalaBook-bloodland` (a git worktree of ScalaBook on the new local branch `bloodland`, cut from `docbook-5.2`, commits `ac792b4`, `9cf37d5`, `a4e233d`, `80a7156` (the build runs the listing gate first; the gate runs `blood check` and `blood test`), not pushed): T001, T004, T005, T006, T007, T007a, T008 and T009.
 - T009 done: the Swedish EPUB passes epubcheck 5.4.0 (EPUB 3.4 rules) with no errors or warnings. The build script now runs epubcheck itself. The package lists the three authors in order, each with `file-as`, language `sv`, and a UUID of its own (T007a).
 - T003: epubcheck 5.4.0 is installed with Homebrew. Kindle Previewer is not.
 - T010 (Kindle Previewer) is not done.
 - T011 done: the authors accepted the proposed chapter order on 2026-12-31 (`../ScalaBook-bloodland/BLOODLAND_PLAN.md`). The code beyond feature 001 is planned in feature 003.
 - Still open: a cover (T022).
-- 2026-12-31, later: all eleven chapters are written in Swedish (T012–T014), 103 listings, three of them `rejected` listings checked by compiling them (T005a). Book commits `59297ce`, `2abc7d3`, `874d50a`, `da3c16a`. T015 is half done: the gate passes and the Swedish EPUB is clean in epubcheck, but nobody has read it through on a device.
+- 2026-12-31, later: all eleven chapters are written in Swedish (T012–T014), with listings pulled from the code, three of them `rejected` listings checked by compiling them (T005a). Book commits `59297ce`, `2abc7d3`, `874d50a`, `da3c16a`. T015 is half done: the gate passes and the Swedish EPUB is clean in epubcheck, but nobody has read it through on a device.
 - Not started: translation (US3), which waits for T017a and the authors' choice of backend.
 - The listing gate needs `SCALALAND_DIR` pointing at a checkout that has `blood/`. That code is on `session/brazen-dunlin-42l7` only, so the book branch cannot merge before this one.
 - `scripts/book/check-ids.py` in ScalaBook gained `bloodland.xml` in its list of roots. That is the only existing file changed there besides `.gitignore`.

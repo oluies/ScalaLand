@@ -16,7 +16,7 @@ blood --version
 
 ```sh
 cd blood
-blood test          # all 19 tests
+blood test          # all tests; 19 of them belong to this feature
 blood check && blood lint
 ```
 

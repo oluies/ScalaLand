@@ -33,5 +33,5 @@
 
 - Three items are left unchecked on purpose, as in features 001 and 002: the
   feature is code in a named programming language for a programming book.
-- The scope is bounded by a list that is not decided yet (feature 002, T011). The
-  spec is ready for planning only once that list exists.
+- The scope is bounded by the chapter list, which was decided on 2026-12-31; the
+  plan and tasks followed.

@@ -170,7 +170,7 @@ read **side by side** — the contrast is the lesson.
 The four Scala 3 sibling packages are also written in
 [Blood](https://github.com/anomalyco/blood), under `blood/`, file for file
 and test for test, so a Scala file and a Blood file can be read side by
-side. Blood is pre-alpha; the code is checked against version 0.0.28,
+side. Beside them is code written for the book, described further down. Blood is pre-alpha; the code is checked against version 0.0.28,
 pinned in `blood/package.blood`.
 
 | Scala 3 package | Blood namespace | Directory |
@@ -182,17 +182,7 @@ pinned in `blood/package.blood`.
 
 `enum` and `trait` are keywords in Blood, so those two namespaces are plural.
 
-Five more namespaces hold code written for the book, for chapters that have no
-Scala 3 package to port from. They have no Scala counterpart and follow Blood's
-own naming (snake_case):
-
-| Blood namespace | Directory | Book chapter |
-|---|---|---|
-| `scalaland.intro` | `blood/intro/` | 1, getting started |
-| `scalaland.basics` | `blood/basics/` | 2, basics |
-| `scalaland.ownership` | `blood/ownership/` | 3, ownership and parameters |
-| `scalaland.collections` | `blood/collections/` | 9, collections and closures |
-| `scalaland.testing` | `blood/testing/` | 10, tests |
+From the ported enum package, Scala first:
 
 ```scala
 enum Profession:
@@ -224,8 +214,20 @@ The match is exhaustive in both. The difference is `needs { DieRoll }`:
 rolling dice is hidden in the Scala method and named in the Blood
 signature, which lets a test swap in loaded dice.
 
-To run the 43 Blood tests (19 for the ported packages, 24 for the book's own
-code), install Blood (see
+Five more namespaces hold code written for the book, for chapters that have no
+Scala 3 package to port from. They have no Scala counterpart and follow Blood's
+own naming (snake_case):
+
+| Blood namespace | Directory | Book chapter |
+|---|---|---|
+| `scalaland.intro` | `blood/intro/` | 1, getting started |
+| `scalaland.basics` | `blood/basics/` | 2, basics |
+| `scalaland.ownership` | `blood/ownership/` | 3, ownership and parameters |
+| `scalaland.collections` | `blood/collections/` | 9, collections and closures |
+| `scalaland.testing` | `blood/testing/` | 10, tests |
+
+To run the Blood tests (19 mirror the ScalaTest cases of the ported packages; the
+rest test the book's own code), install Blood (see
 [`specs/001-blood-port/quickstart.md`](specs/001-blood-port/quickstart.md))
 and:
 
@@ -249,8 +251,8 @@ Each of these is marked `// GAP:` where it occurs in the Blood code.
 Other things read differently without being missing: a thrown exception is
 a declared failure (`fails { Death }`), a `given` is a service with a default
 layer that tests select with `provide`, `copy(...)` on a borrowed value is
-`..a.clone()`, and function names keep their Scala spelling although
-Blood's own convention is snake_case.
+`..a.clone()`, and function names in the four ported packages keep their Scala
+spelling although Blood's own convention is snake_case.
 
 ## Companion book
 

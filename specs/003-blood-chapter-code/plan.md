@@ -24,13 +24,13 @@ own naming style.
 
 **Target Platform**: as feature 001.
 
-**Project Type**: library; four more namespaces in the existing package.
+**Project Type**: library; five more namespaces in the existing package.
 
 **Performance Goals**: all Blood tests together under one minute (SC-005).
 
 **Constraints**: the four ported directories gain no files (FR-002); lines at most 72 columns (FR-005); the CI job definition does not change (FR-008).
 
-**Scale/Scope**: five units, about 220 lines of code and 24 tests.
+**Scale/Scope**: five units, about 220 lines of code, each with tests.
 
 ## Constitution Check
 

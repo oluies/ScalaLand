@@ -26,12 +26,12 @@ description: "Task list for Blood code for chapters with no Scala original"
 - [x] T005 [P] [US1] Write blood/testing/testing.blood and blood/testing/testing_tests.blood (chapter 10: chosen layers, seeds, drawn input)
 - [x] T005b [P] [US1] Write blood/intro/hello.blood with its tests (chapter 1: what `blood new` writes)
 - [x] T006 [US1] Get `blood check`, `blood lint` and `blood test` green for the whole package, with every line at most 72 columns
-- [x] T007 [US1] Check that every public function in the five units is called from a test, and that each claim the finished chapters make about this code has a test. Done 2026-12-31 against the eleven written chapters: 21 public functions and one layer, all called from tests
-- [x] T008 [US1] Confirm from the book repository that a listing marker into each unit resolves. Done: the book's listing gate passes with 103 listings, including markers into all five units
+- [x] T007 [US1] Check that every public function in the five units is called from a test, and that each claim the finished chapters make about this code has a test. Done 2026-12-31 against the eleven written chapters: 22 public functions (2 intro, 7 basics, 4 ownership, 8 collections, 1 testing) and one layer, all called from tests; the test of `hello` asserts on the captured output
+- [x] T008 [US1] Confirm from the book repository that a listing marker into each unit resolves. Done: the book's listing gate passes, including markers into all five units
 
 ## Phase 3: User Story 2 - ported code and book code can be told apart (Priority: P2)
 
-- [x] T009 [US2] Extend the namespace table in README.md with the four units, the chapter each serves, and that they have no Scala counterpart; correct the test count there
+- [x] T009 [US2] Extend the namespace table in README.md with the five units, the chapter each serves, and that they have no Scala counterpart; correct the test count there
 
 ## Phase 4: Polish
 

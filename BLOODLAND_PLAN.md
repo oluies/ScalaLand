@@ -47,9 +47,9 @@
 - Phase 2, code half, done: Blood 0.0.28 installed and pinned; `blood/enums/` ports the enum chapter with 6 of 6 tests green. Findings are in `specs/001-blood-port/research.md`.
 - Phase 2, book half, done except validation: the Swedish enum chapter, the listing sync and the EPUB build are in `../ScalaBook-bloodland` (branch `bloodland`). The Swedish EPUB passes epubcheck 5.4.0 with no errors or warnings; it has not been looked at in Kindle Previewer.
 - Phase 3 done: `blood/traits/`, `blood/func/` and `blood/generic/` are ported, 19 of 19 tests green, with a README section and a CI job (`.github/workflows/blood.yml`, not yet run).
-- Decided 2026-12-31: merge gates are scoped per repository, with the code branch merging first (constitution 1.1.0), and Blood code for chapters with no Scala original is feature `specs/003-blood-chapter-code`, which waits for the chapter order.
-- Phase 4 done except an author's read: the chapter order was accepted on 2026-12-31 and all eleven chapters are written in Swedish, with 103 listings pulled from the code. Five chapters use code written for the book (feature 003: `blood/intro`, `basics`, `ownership`, `collections`, `testing`); 43 Blood tests are green. The Swedish EPUB passes epubcheck; nobody has looked at it in Kindle Previewer.
-- Next: two decisions by the authors before translation can start: the translation backend, and how the Ukrainian edition is distributed (see Known gaps).
+- Decided 2026-12-31: merge gates are scoped per repository, with the code branch merging first (constitution 1.1.0), and Blood code for chapters with no Scala original is feature `specs/003-blood-chapter-code`.
+- Phase 4 done except an author's read: the chapter order was accepted on 2026-12-31 and all eleven chapters are written in Swedish, with every listing pulled from the code. Five chapters use code written for the book (feature 003: `blood/intro`, `basics`, `ownership`, `collections`, `testing`); all Blood tests are green. The Swedish EPUB passes epubcheck; nobody has looked at it in Kindle Previewer.
+- Next: translation waits for the tooling task T017a and the authors' choice of translation backend. How the Ukrainian edition is distributed (see Known gaps) is also open, but only has to be answered before anything Ukrainian is published.
 
 ## Mappings (see research.md for which are confirmed)
 
