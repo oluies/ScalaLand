@@ -140,5 +140,5 @@ the Scala job's result unchanged, and the other way round.
 - Blood means `anomalyco/blood`, latest release at install time, on macOS arm64 locally and Linux x86-64 in CI.
 - Blood is pre-alpha; the construct mappings in `BLOODLAND_PLAN.md` are hypotheses until the enum spike confirms them.
 - The 15 older Scala chapters are out of scope.
-- More code may be needed once the book's chapter list is fixed; that is a later feature (`002-bloodland-book` decides it).
+- Blood code the book needs beyond these four packages is feature `003-blood-chapter-code`. This feature stays at four packages and 19 tests.
 - Installing the Blood toolchain needs the authors' go-ahead.

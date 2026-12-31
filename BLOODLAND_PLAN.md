@@ -47,6 +47,7 @@
 - Phase 2, code half, done: Blood 0.0.28 installed and pinned; `blood/enums/` ports the enum chapter with 6 of 6 tests green. Findings are in `specs/001-blood-port/research.md`.
 - Phase 2, book half, done except validation: the Swedish enum chapter, the listing sync and the EPUB build are in `../ScalaBook-bloodland` (branch `bloodland`). The Swedish EPUB passes epubcheck 5.4.0 with no errors or warnings; it has not been looked at in Kindle Previewer.
 - Phase 3 done: `blood/traits/`, `blood/func/` and `blood/generic/` are ported, 19 of 19 tests green, with a README section and a CI job (`.github/workflows/blood.yml`, not yet run).
+- Decided 2026-12-31: merge gates are scoped per repository, with the code branch merging first (constitution 1.1.0), and Blood code for chapters with no Scala original is feature `specs/003-blood-chapter-code`, which waits for the chapter order.
 - Next: three decisions by the authors: the chapter order (proposal in `../ScalaBook-bloodland/BLOODLAND_PLAN.md`), how the Ukrainian edition is distributed (see Known gaps), and the translation backend. Book prose beyond the first chapter waits for the chapter order.
 
 ## Mappings (see research.md for which are confirmed)

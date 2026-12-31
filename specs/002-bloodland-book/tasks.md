@@ -39,7 +39,7 @@ description: "Task list for the BloodLand book volume"
 - [x] T008 [US1] Write the enum chapter in Swedish in src/main/resources/chap/blood/enum.xml, with Scala and Blood listings marked and filled by the sync script
 - [x] T009 [US1] Build the Swedish EPUB, run epubcheck, fix errors in epub-bloodland.xsl or the build script
 - [ ] T010 [US1] Look at build/epub/bloodland-sv.epub in Kindle Previewer on phone, tablet and e-reader profiles; settle listing width and wrapping in epub/bloodland.css and record the width limit in BLOODLAND_PLAN.md. If the width changes from 72, carry it to specs/002-bloodland-book/contracts/listing-marker.md and `MAX_WIDTH` in scripts/book/sync-blood-listings.py, re-wrap blood/ in the code repository and rerun its gates
-- [ ] T011 [US1] Decide the chapter list and order with the authors and write BLOODLAND_PLAN.md (Swedish, modelled on RUSTLAND_PLAN.md); list the Blood code each chapter needs beyond feature 001 and add those as tasks to specs/001-blood-port/tasks.md
+- [ ] T011 [US1] Decide the chapter list and order with the authors and write BLOODLAND_PLAN.md (Swedish, modelled on RUSTLAND_PLAN.md); list the Blood code each chapter needs beyond feature 001, then plan and task it in specs/003-blood-chapter-code (feature 001 keeps its scope)
 
 **Checkpoint**: the format is proven and the chapter list is fixed. Everything below depends on T011.
 
@@ -93,6 +93,7 @@ description: "Task list for the BloodLand book volume"
 ## Dependencies & Execution Order
 
 - Feature 001 US1 → Setup and Foundational here → US1 → T011 → US2 → US3 → US4.
+- T011 also unblocks feature 003 (code for chapters with no Scala original). Each such chapter in T013 waits for its code unit in 003 to be green.
 - T002a (how the Ukrainian edition is distributed) comes before the Ukrainian half of US3 and US4: T017–T019 for `uk`, T021, and `uk` in T022–T024. What each answer adds: outside KDP, a check of that store's requirements; a paperback, a print PDF through the FOP chain with a Cyrillic font, for which no task exists yet; waiting, no Ukrainian translation for now.
 - US3 starts only when the Swedish text is stable; a later Swedish edit returns messages to untranslated.
 - Tasks needing a person: T002a (Ukrainian distribution), T001 (branch), T003 (install), T010 and T024 (looking at a device), T011 (chapter list), T018 (translation backend), T021 (Ukrainian review), and all publishing.

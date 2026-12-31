@@ -1,10 +1,14 @@
 <!--
 Sync Impact Report
-Version change: (template) → 1.0.0
-Modified principles: none (first ratification)
-Added sections: Core Principles I–VIII, Technology and Scope Constraints,
-  Workflow and Quality Gates, Governance
+Version change: 1.0.0 → 1.1.0
+Modified principles: II (adds the test rule for code with no Scala original)
+Modified sections: Workflow and Quality Gates (gates scoped per repository and per
+  stage, merge order stated); Technology and Scope Constraints (names feature 003)
+Added sections: none
 Removed sections: none
+Reason: the single list of gates "before merge" made the code branch wait for all
+  three translated editions, and the book branch wait for the code branch (design
+  review, roborev 3496, findings 1 and 11).
 Templates:
   ✅ .specify/templates/plan-template.md — generic "Constitution Check" slot, no change needed
   ✅ .specify/templates/spec-template.md — no change needed
@@ -36,6 +40,11 @@ Rationale: the book teaches by comparison. A port that drifts stops being compar
 Every ScalaTest case in a ported package MUST have a Blood `test` with the same
 intent and a recognisably similar name. A chapter counts as ported only when
 `blood check`, `blood lint` and `blood test` pass for it.
+
+Blood code written for the book that has no Scala original (feature 003) has no
+ScalaTest case to mirror. There, every public function MUST be exercised by at
+least one Blood test, and every behaviour the chapter's prose claims MUST have a
+test that would fail if the claim were false.
 
 ### III. Name every gap
 
@@ -83,7 +92,9 @@ changed by BloodLand work, apart from adding a separate Blood CI job.
   following the RustLand volume.
 - Book format: DocBook 5.2, built to EPUB 3 per language and validated with
   epubcheck. Publishing to KDP is done by the authors by hand.
-- Code scope starts with `scalaland_scala3_enum`, `_trait`, `_func` and `_generic`.
+- Code scope starts with `scalaland_scala3_enum`, `_trait`, `_func` and `_generic`
+  (feature 001). Blood code the book needs beyond those four packages belongs to
+  feature 003, not to 001.
 - No German edition of this volume.
 
 ## Workflow and Quality Gates
@@ -92,9 +103,17 @@ changed by BloodLand work, apart from adding a separate Blood CI job.
   plan is `BLOODLAND_PLAN.md`.
 - A spike (one chapter of code and one chapter of prose) precedes the rest; its
   findings are written back into the specs before further work.
-- Gates before merge: `sbt test` green, `blood check` + `blood lint` + `blood test`
-  green, the listing gate green, DocBook validation and the id check green,
-  epubcheck clean for all three languages.
+- Gates before a merge in this repository: `sbt test` green, and `blood check`,
+  `blood lint` and `blood test` green.
+- Gates before a merge of the book branch in `../ScalaBook`: the listing gate green
+  (which runs `blood check` and `blood test` on the code it quotes), DocBook
+  validation and the id check green, and the EPUB of every edition that exists so
+  far clean in epubcheck.
+- Gate before publishing, and before feature 002 is declared done: epubcheck clean
+  for all three languages, and each edition looked at in Kindle Previewer.
+- Merge order: the code branch here merges first. The book's listing gate reads
+  `blood/`, so the book branch merges only when the code it quotes is on the main
+  branch.
 - Installing tools from the network and publishing anything outward needs the
   authors' explicit go-ahead.
 
@@ -107,4 +126,4 @@ removed or redefined principle, MINOR for a new principle or section, PATCH for
 wording. Every plan's Constitution Check MUST list the eight principles and state
 pass or justified exception for each.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
+**Version**: 1.1.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31

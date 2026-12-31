@@ -140,7 +140,7 @@ Kindle Previewer with cover, working table of contents and correct language.
 ## Assumptions
 
 - The volume lives in `../ScalaBook` and follows the Rust volume's layout and tooling (DocBook, po4a, the existing translation and check scripts).
-- The code it quotes comes from feature `001-blood-port`; chapters beyond the four ported packages may need more Blood code, to be added to that code base when the chapter list is fixed.
+- The code it quotes comes from feature `001-blood-port` for the four ported packages, and from feature `003-blood-chapter-code` for chapters with no Scala original.
 - Working title "BloodLand"; the final title per language is the authors' call before publishing.
 - A cover image exists or will be supplied by the authors; a placeholder is used until then.
 - Translation is machine-assisted with the existing scripts and reviewed by the authors.
