@@ -16,17 +16,17 @@ description: "Task list for the BloodLand book volume"
 
 ## Phase 1: Setup
 
-- [ ] T001 Create a branch in ../ScalaBook for the volume, from the branch the authors name (currently `docbook-5.2`)
+- [x] T001 Create a branch in ../ScalaBook for the volume, from the branch the authors name (currently `docbook-5.2`)
 - [x] T002 [P] Check KDP's supported languages for Kindle eBooks for Swedish, English and Ukrainian and record the answer in specs/002-bloodland-book/research.md (R6). Done: Ukrainian is paperback and hardcover only
 - [ ] T002a Get the authors' decision on how the Ukrainian edition is distributed (research.md R6, options a–d) and adjust US4 to it
 - [ ] T003 [P] Install `epubcheck` (and Kindle Previewer, by the authors) after go-ahead; note versions in specs/002-bloodland-book/quickstart.md
 
 ## Phase 2: Foundational
 
-- [ ] T004 Create the volume root src/main/resources/bloodland.xml (DocBook 5.2, `xml:lang="sv"`, title, subtitle, the three authors in order, abstract) and an empty preface in src/main/resources/chap/blood/preface.xml
-- [ ] T005 Write scripts/book/sync-blood-listings.py per specs/002-bloodland-book/contracts/listing-marker.md (report, `--apply`, `--check`; `blood:` and `scala:` markers; code repo path from an environment variable, default ../ScalaLand)
-- [ ] T006 Write scripts/book/check-blood-volume.sh: listing check, schema validation against docbook.rng, scripts/book/check-ids.py
-- [ ] T007 Write epub-bloodland.xsl and epub/bloodland.css over the docbook-xsl epub3 stylesheets, and scripts/build-bloodland-epub.sh producing build/epub/bloodland-<lang>.epub with metadata per specs/002-bloodland-book/contracts/edition-metadata.md
+- [x] T004 Create the volume root src/main/resources/bloodland.xml (DocBook 5.2, `xml:lang="sv"`, title, subtitle, the three authors in order, abstract) and an empty preface in src/main/resources/chap/blood/preface.xml
+- [x] T005 Write scripts/book/sync-blood-listings.py per specs/002-bloodland-book/contracts/listing-marker.md (report, `--apply`, `--check`; `blood:` and `scala:` markers; code repo path from an environment variable, default ../ScalaLand)
+- [x] T006 Write scripts/book/check-blood-volume.sh: listing check, schema validation against docbook.rng, scripts/book/check-ids.py
+- [x] T007 Write epub-bloodland.xsl and epub/bloodland.css over the docbook-xsl epub3 stylesheets, and scripts/build-bloodland-epub.sh producing build/epub/bloodland-<lang>.epub with metadata per specs/002-bloodland-book/contracts/edition-metadata.md
 
 **Checkpoint**: an empty volume builds to a valid Swedish EPUB.
 
@@ -34,7 +34,7 @@ description: "Task list for the BloodLand book volume"
 
 **Independent Test**: `scripts/build-bloodland-epub.sh sv` gives a file that passes epubcheck and reads well in Kindle Previewer.
 
-- [ ] T008 [US1] Write the enum chapter in Swedish in src/main/resources/chap/blood/enum.xml, with Scala and Blood listings marked and filled by the sync script
+- [x] T008 [US1] Write the enum chapter in Swedish in src/main/resources/chap/blood/enum.xml, with Scala and Blood listings marked and filled by the sync script
 - [ ] T009 [US1] Build the Swedish EPUB, run epubcheck, fix errors in epub-bloodland.xsl or the build script
 - [ ] T010 [US1] Look at build/epub/bloodland-sv.epub in Kindle Previewer on phone, tablet and e-reader profiles; settle listing width and wrapping in epub/bloodland.css and record the width limit in BLOODLAND_PLAN.md
 - [ ] T011 [US1] Decide the chapter list and order with the authors and write BLOODLAND_PLAN.md (Swedish, modelled on RUSTLAND_PLAN.md); list the Blood code each chapter needs beyond feature 001 and add those as tasks to specs/001-blood-port/tasks.md
@@ -75,6 +75,16 @@ description: "Task list for the BloodLand book volume"
 - [ ] T026 [P] Confirm the Scala book and Rust volume are untouched: their catalogues and generated XML show no diff, and scripts/book/check-rust-volume.sh still passes
 - [ ] T027 [P] Add a section on the volume to ../ScalaBook/README.md and a pointer from this repository's README.md
 - [ ] T028 Time a clean build of all three editions against SC-005
+
+## Status after the spike (2026-12-31)
+
+- Done in `../ScalaBook-bloodland` (a git worktree of ScalaBook on the new local branch `bloodland`, cut from `docbook-5.2`, commit `ac792b4`, not pushed): T001, T004–T008.
+- T009 is half done: the Swedish EPUB builds, its XHTML and package file are well-formed, `mimetype` is first in the archive, and the package lists the three authors in order with language `sv`. It has **not** been through epubcheck, which is not installed.
+- T010 (Kindle Previewer) is not done.
+- T011: a proposed chapter order is in `../ScalaBook-bloodland/BLOODLAND_PLAN.md`; the decision is the authors'.
+- Still open from T007: a unique identifier per edition (today it comes from the root's `xml:id` and is the same for every language), `file-as` on the creators, and a cover.
+- The listing gate needs `SCALALAND_DIR` pointing at a checkout that has `blood/`. That code is on `session/brazen-dunlin-42l7` only, so the book branch cannot merge before this one.
+- `scripts/book/check-ids.py` in ScalaBook gained `bloodland.xml` in its list of roots. That is the only existing file changed there besides `.gitignore`.
 
 ## Dependencies & Execution Order
 

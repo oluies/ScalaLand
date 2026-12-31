@@ -45,7 +45,8 @@
 
 - Phase 1 done: Spec Kit artifacts in `specs/001-blood-port` and `specs/002-bloodland-book`.
 - Phase 2, code half, done: Blood 0.0.28 installed and pinned; `blood/enums/` ports the enum chapter with 6 of 6 tests green. Findings are in `specs/001-blood-port/research.md`.
-- Next: the Swedish enum chapter in `../ScalaBook`, then trait, func and generic.
+- Phase 2, book half, done except validation: the Swedish enum chapter, the listing sync and the EPUB build are in `../ScalaBook-bloodland` (branch `bloodland`). The EPUB builds but has not been through epubcheck or Kindle Previewer.
+- Next, after the authors decide the chapter order (proposal in `../ScalaBook-bloodland/BLOODLAND_PLAN.md`): trait, func and generic.
 
 ## Mappings (see research.md for which are confirmed)
 

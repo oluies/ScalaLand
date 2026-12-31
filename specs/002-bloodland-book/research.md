@@ -22,7 +22,8 @@ Looked at on 2026-12-31 in `../ScalaBook` (branch `docbook-5.2`): `RUSTLAND_PLAN
 ### R3. Listings
 
 - **Decision**: a marker comment before each `programlisting` names the source file and item; `sync-blood-listings.py` fills and checks it, modelled on `sync-rust-listings.py`. See [contracts/listing-marker.md](contracts/listing-marker.md).
-- **Open**: the item kinds to extract in Blood (`fn`, `struct`, `enum`, `trait`, `impl`, `service`, `layer`, `type`, `test`) and whether `blood show SYM` can print an item, which would beat a hand-written extractor.
+- **Built**: `sync-blood-listings.py` extracts `fn`, `struct`, `enum`, `trait`, `service`, `layer`, `type`, `impl` and `test` items from Blood by brace matching, and Scala items by indentation. It strips all comments. `blood show SYM` prints numbered source with doc comments and was not used.
+- **Limit**: the check compares a listing with what the extractor returns, so an extractor bug goes unnoticed; one was found by eye (a `fails { .. }` clause ended the item early) and fixed. Scala source lines are not wrapped at 72 columns and may not be changed, so a few Scala listing lines exceed it.
 - **Scala listings**: marked the same way against `src/main/scala/...` in this repository.
 
 ### R4. Translation
@@ -37,7 +38,8 @@ Looked at on 2026-12-31 in `../ScalaBook` (branch `docbook-5.2`): `RUSTLAND_PLAN
 - **Decision**: DocBook XSL `epub3` stylesheets with a small customization layer and CSS, zipped per the EPUB rules (`mimetype` first, stored), validated with `epubcheck`. KDP's help pages list EPUB among accepted upload formats (checked by web search 2026-12-31; confirm on the upload page); no `kindlegen`.
 - **Rationale**: stays in the toolchain already used for HTML and PDF. `docbook-xsl-ns/epub3` is installed.
 - **Alternatives**: pandoc from DocBook (not installed, loses DocBook structure); Calibre `ebook-convert` (not installed).
-- **Open**: whether the epub3 stylesheets take DocBook 5.2 input without complaint; code block CSS for narrow screens (wrap with a hanging indent versus horizontal scroll, which Kindle does not offer); embedding a monospace font with Cyrillic coverage for comments in listings.
+- **Tried 2026-12-31**: the epub3 stylesheets take the DocBook 5.2 volume without complaint and produce a package with three `dc:creator` entries in document order. Not yet validated with epubcheck.
+- **Open**: code block CSS for narrow screens (wrap with a hanging indent versus horizontal scroll, which Kindle does not offer); embedding a monospace font with Cyrillic coverage for comments in listings.
 
 ### R6. Languages on KDP
 
