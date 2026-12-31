@@ -182,6 +182,18 @@ pinned in `blood/package.blood`.
 
 `enum` and `trait` are keywords in Blood, so those two namespaces are plural.
 
+Five more namespaces hold code written for the book, for chapters that have no
+Scala 3 package to port from. They have no Scala counterpart and follow Blood's
+own naming (snake_case):
+
+| Blood namespace | Directory | Book chapter |
+|---|---|---|
+| `scalaland.intro` | `blood/intro/` | 1, getting started |
+| `scalaland.basics` | `blood/basics/` | 2, basics |
+| `scalaland.ownership` | `blood/ownership/` | 3, ownership and parameters |
+| `scalaland.collections` | `blood/collections/` | 9, collections and closures |
+| `scalaland.testing` | `blood/testing/` | 10, tests |
+
 ```scala
 enum Profession:
   case Thief, Warrior, Wizard
@@ -212,7 +224,8 @@ The match is exhaustive in both. The difference is `needs { DieRoll }`:
 rolling dice is hidden in the Scala method and named in the Blood
 signature, which lets a test swap in loaded dice.
 
-To run the 19 Blood tests, install Blood (see
+To run the 43 Blood tests (19 for the ported packages, 24 for the book's own
+code), install Blood (see
 [`specs/001-blood-port/quickstart.md`](specs/001-blood-port/quickstart.md))
 and:
 

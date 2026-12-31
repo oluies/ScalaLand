@@ -4,9 +4,10 @@ Everything here was compiled and run with Blood 0.0.28 on 2026-12-31.
 
 ## Which chapters need a unit
 
-- **Decision**: basics (2), ownership (3), collections (9), tests (10).
+- **Decision**: getting started (1), basics (2), ownership (3), collections (9), tests (10).
 - **Rationale**: the book plan's proposal named basics, collections and tests. Ownership is added: the ported code has borrowed and `move` parameters, but its only `mut` parameters are inside `Show` impls, and a chapter on parameter modes needs a function that changes its caller's value.
-- **Not needed**: getting started (1) shows commands, not code; failures (5), services (6), traits and generics (7) and own types (8) are written over the ported packages; chapter 11 lists what is missing.
+- **Getting started** quotes what `blood new` writes. That code is kept as `blood/intro/hello.blood` so the chapter's listings come from tested source. Its entry function is called `hello`, not `main`: with a `main` in the package, `blood lint` reports every public function that no production code reaches (`unwired_export`) and exits 1.
+- **Not needed**: failures (5), services (6), traits and generics (7) and own types (8) are written over the ported packages; chapter 11 lists what is missing.
 
 ## Confirmed constructs
 
@@ -24,5 +25,5 @@ Everything here was compiled and run with Blood 0.0.28 on 2026-12-31.
 
 ## Open
 
-- Listings that must not compile (use after `move`, writing through a read borrow) belong to feature 002 and its `rejected` check (T005a). Their diagnostics are recorded there when the check exists.
-- Whether a default layer reaches `main` without `provide` has not been run: the package is a library.
+- Listings that must not compile belong to feature 002. Its `rejected` check is built, and the ownership chapter has three: `cannot_mutate_immutable_borrow` (writing through a read borrow), `convention_mismatch` (leaving out `mut` at the call) and `use_after_move`.
+- A default layer does reach `main` without `provide`: run in a scratch program on 2026-12-31 (`service Greeter default Greeter.Plain`, `main` with `needs { Greeter }`, output `hi Bilbo`).

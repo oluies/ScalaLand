@@ -13,7 +13,7 @@
 Feature 001 ports four Scala 3 packages. The book needs more than that: some chapters
 have no Scala 3 sibling package to port from, and need Blood code written for the
 book, in the same world of avatars, races and professions. With the decided chapter list those are
-basics, ownership, collections and tests.
+getting started, basics, ownership, collections and tests.
 
 ### User Story 1 - A chapter that needs code beyond the four packages can quote tested code (Priority: P1)
 
@@ -90,6 +90,6 @@ it serves and says it has no Scala counterpart.
 
 ## Assumptions
 
-- The chapter list was decided on 2026-12-31 (`../ScalaBook-bloodland/BLOODLAND_PLAN.md`). Four chapters need Blood code that is not in the four packages: basics, ownership, collections and tests. Ownership was added to the proposal's three because the ported code has no function that changes its caller's value. The failures and services chapters are prose over the ported code.
+- The chapter list was decided on 2026-12-31 (`../ScalaBook-bloodland/BLOODLAND_PLAN.md`). Five chapters need Blood code that is not in the four packages: getting started, basics, ownership, collections and tests. Two were added to the proposal's three: ownership, because the ported code has no function that changes its caller's value, and getting started, so that the code `blood new` writes is quoted from tested source. The failures and services chapters are prose over the ported code.
 - Naming (FR-010) is the authors' call; the default stated there applies if they do not decide.
 - Blood version and upgrade route are those of feature 001.

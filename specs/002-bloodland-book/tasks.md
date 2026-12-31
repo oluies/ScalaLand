@@ -25,7 +25,7 @@ description: "Task list for the BloodLand book volume"
 
 - [x] T004 Create the volume root src/main/resources/bloodland.xml (DocBook 5.2, `xml:lang="sv"`, title, subtitle, the three authors in order, abstract) and an empty preface in src/main/resources/chap/blood/preface.xml
 - [x] T005 Write scripts/book/sync-blood-listings.py per specs/002-bloodland-book/contracts/listing-marker.md (report, `--apply`, `--check`; `blood:` and `scala:` markers; code repo path from an environment variable, default ../ScalaLand)
-- [ ] T005a Build the `rejected` check in scripts/book/sync-blood-listings.py: compile the listing in a scratch package and expect the named diagnostic code
+- [x] T005a Build the `rejected` check in scripts/book/sync-blood-listings.py: compile the listing in a scratch package and expect the named diagnostic code
 - [x] T006 Write scripts/book/check-blood-volume.sh: listing check, schema validation against docbook.rng, scripts/book/check-ids.py
 - [x] T007 Write epub-bloodland.xsl and epub/bloodland.css over the docbook-xsl epub3 stylesheets, and scripts/build-bloodland-epub.sh producing build/epub/bloodland-<lang>.epub with metadata per specs/002-bloodland-book/contracts/edition-metadata.md
 - [x] T007a Give each edition its own identifier, stable across rebuilds (a UUID until there is an ISBN), and `file-as` on the three creators, in epub-bloodland.xsl or scripts/build-bloodland-epub.sh; today the identifier is `_bloodland` for every language
@@ -47,9 +47,9 @@ description: "Task list for the BloodLand book volume"
 
 **Independent Test**: every chapter in BLOODLAND_PLAN.md exists, and `scripts/book/check-blood-volume.sh` passes.
 
-- [ ] T012 [US2] Write the preface and getting-started chapter in src/main/resources/chap/blood/ (install, `blood new`, `blood test`, the Blood version the book was checked against)
-- [ ] T013 [US2] Write each remaining chapter from BLOODLAND_PLAN.md in src/main/resources/chap/blood/<name>.xml, one task per chapter added here after T011, each only after its code is green
-- [ ] T014 [US2] Write the closing chapter on Scala chapters and features with no Blood counterpart in src/main/resources/chap/blood/missing.xml, from the gap table in specs/001-blood-port/research.md
+- [x] T012 [US2] Write the preface and getting-started chapter in src/main/resources/chap/blood/ (install, `blood new`, `blood test`, the Blood version the book was checked against)
+- [x] T013 [US2] Write each remaining chapter from BLOODLAND_PLAN.md in src/main/resources/chap/blood/<name>.xml, one task per chapter added here after T011, each only after its code is green
+- [x] T014 [US2] Write the closing chapter on Scala chapters and features with no Blood counterpart in src/main/resources/chap/blood/missing.xml, from the gap table in specs/001-blood-port/research.md
 - [ ] T015 [US2] Run scripts/book/check-blood-volume.sh and build the Swedish EPUB; read it through once on a device
 
 ## Phase 5: User Story 3 - English and Ukrainian (Priority: P2)
@@ -86,7 +86,9 @@ description: "Task list for the BloodLand book volume"
 - T003: epubcheck 5.4.0 is installed with Homebrew. Kindle Previewer is not.
 - T010 (Kindle Previewer) is not done.
 - T011 done: the authors accepted the proposed chapter order on 2026-12-31 (`../ScalaBook-bloodland/BLOODLAND_PLAN.md`). The code beyond feature 001 is planned in feature 003.
-- Still open: a cover (T022) and the `rejected` listing check (T005a).
+- Still open: a cover (T022).
+- 2026-12-31, later: all eleven chapters are written in Swedish (T012–T014), 103 listings, three of them `rejected` listings checked by compiling them (T005a). Book commits `59297ce`, `2abc7d3`, `874d50a`, `da3c16a`. T015 is half done: the gate passes and the Swedish EPUB is clean in epubcheck, but nobody has read it through on a device.
+- Not started: translation (US3), which waits for T017a and the authors' choice of backend.
 - The listing gate needs `SCALALAND_DIR` pointing at a checkout that has `blood/`. That code is on `session/brazen-dunlin-42l7` only, so the book branch cannot merge before this one.
 - `scripts/book/check-ids.py` in ScalaBook gained `bloodland.xml` in its list of roots. That is the only existing file changed there besides `.gitignore`.
 

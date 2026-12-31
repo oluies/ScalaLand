@@ -7,8 +7,8 @@
 ## Summary
 
 The chapter order was decided on 2026-12-31 (`../ScalaBook-bloodland/BLOODLAND_PLAN.md`).
-Four of its eleven chapters need Blood code that the four ported packages do not
-have: basics (2), ownership (3), collections (9) and tests (10). Each gets a
+Five of its eleven chapters need Blood code that the four ported packages do not
+have: getting started (1), basics (2), ownership (3), collections (9) and tests (10). Each gets a
 directory and namespace of its own under `blood/`, with tests, written in Blood's
 own naming style.
 
@@ -30,7 +30,7 @@ own naming style.
 
 **Constraints**: the four ported directories gain no files (FR-002); lines at most 72 columns (FR-005); the CI job definition does not change (FR-008).
 
-**Scale/Scope**: four units, about 200 lines of code and 22 tests.
+**Scale/Scope**: five units, about 220 lines of code and 24 tests.
 
 ## Constitution Check
 
@@ -67,6 +67,8 @@ their interface to the book is the listing-marker contract of feature 002.
 
 ```text
 blood/
+├── intro/         # chapter 1   namespace scalaland.intro
+│   └── hello.blood          (code and its two tests in one file)
 ├── basics/        # chapter 2   namespace scalaland.basics
 │   ├── basics.blood
 │   └── basics_tests.blood
@@ -82,7 +84,8 @@ blood/
 ```
 
 **Structure Decision**: one directory and namespace per chapter that needs code,
-named after the chapter, one source file and one test file each. Files and functions
+named after the chapter, one source file and one test file each (the intro unit
+keeps its tests in the same file, as `blood new` does). Files and functions
 are snake_case (FR-010 default); the ported units keep their Scala names. The unit
 for chapter 10 is `testing`, since a namespace called `tests` would read like a test
 directory.
