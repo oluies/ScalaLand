@@ -1,0 +1,16 @@
+namespace scalaland.generic
+
+/// Scala: `trait Attackable[A]`, a type class.
+/// In Blood the type the trait is implemented for is `Self`.
+pub trait Attackable {
+    fn hp(a: Self) -> i64;
+    fn damaged(a: Self, damage: i64) -> Self;
+}
+
+/// Scala: `given Attackable[Int]`.
+impl Attackable for i64 {
+    fn hp(n: i64) -> i64 { n }
+    fn damaged(n: i64, damage: i64) -> i64 {
+        std.num.max(n - damage, 0)
+    }
+}

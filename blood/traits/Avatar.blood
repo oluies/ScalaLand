@@ -1,0 +1,31 @@
+namespace scalaland.traits
+
+/// Scala: `case class Avatar`.
+pub struct Avatar { name: str, race: Race, profession: Profession }
+
+/// Scala: `Avatar("Bilbo", Race.Elf, Profession.Warrior)`.
+pub fn Avatar.new(
+    name: str,
+    race: Race,
+    profession: Profession,
+) -> Avatar {
+    Avatar { name: name.clone(), race, profession }
+}
+
+/// Scala: `val stats: Stats = race.baseStats`.
+pub fn Avatar.stats(a: Avatar) -> Stats { a.race.baseStats() }
+
+pub fn Avatar.attackDamage(a: Avatar, target: Avatar) -> i64 {
+    let diff = a.stats().strength - target.stats().strength
+    std.num.max(diff * a.profession.damageMultiplier(), 0)
+}
+
+// Scala: `override def toString`.
+impl std.Show for Avatar {
+    fn show(x: Avatar, mut s: str) {
+        let stats = x.stats()
+        s.push("Avatar: ${x.name} the ${x.race.raceName()} ")
+        s.push("${x.profession.professionName()} ")
+        s.push("($stats, hp ${stats.hitpoints()})")
+    }
+}

@@ -19,7 +19,7 @@ in by the spike (Constitution IV).
 
 - **Documented**: `@derive(Copy, Eq, Show) pub enum Race { Elf, Dwarf }`; methods as `pub fn Race.generate_features(r: Race) -> ...`; `match r { .Elf => .., .Dwarf => .. }` is exhaustive.
 - **Open**: Blood's naming guide wants snake_case functions; Scala has `generateFeatures`. Follow Blood's linter and note the rule once.
-- **Confirmed**: yes. `@derive(Copy, Eq, Show) pub enum`, `pub fn Race.generateFeatures(r: Race)`, exhaustive `match` with `.Elf =>`, alternatives with `|`. `blood lint` accepts camelCase function and parameter names and UpperCamel file names, so the Scala names are kept; Blood's naming guide prefers snake_case, which the book should mention once.
+- **Confirmed**: yes. `@derive(Copy, Eq, Show) pub enum`, `pub fn Race.generateFeatures(r: Race)`, exhaustive `match` with `.Elf =>`, alternatives with `|`; a missing arm is refused with `non_exhaustive_match`. `@derive(std.Variants)` gives `Profession.values()`, `count()` and `at(i)` for a fieldless enum, which matches Scala's `values`. `blood lint` accepts camelCase function and parameter names and UpperCamel file names, so the Scala names are kept; Blood's naming guide prefers snake_case, which the book should mention once.
 
 ### D3. Case classes, `copy`, `toString`
 
@@ -86,7 +86,7 @@ in by the spike (Constitution IV).
 
 - **Decision**: `Int` becomes `i64` throughout, so `(a - b).max(0)` keeps its meaning. Unsigned types would trap or wrap on the subtraction.
 - **Open**: `.max` on integers versus `std.num.max(a, b)`.
-- **Confirmed**: yes, `i64` and `std.num.max(a, b)`. Integer literals take their type from the slot; `.to_i64()` converts.
+- **Confirmed**: yes, `i64` and `std.num.max(a, b)`; `(a - 7).max(0)` is refused with `dot_call: no method .max on i64`. Integer literals take their type from the slot; `.to_i64()` converts.
 
 ### D13. CI
 
@@ -108,20 +108,33 @@ line for line. The first place Blood has an opinion Scala does not is ownership
 first chapter, so the book needs to introduce parameter modes and services before or
 inside it. This matches what the Rust volume found.
 
-## Gap list (to be confirmed)
+## Gap list (final, 2026-12-31)
 
-| Scala 3 | In | Blood form | Status |
-|---|---|---|---|
-| Match type `AbilityResult[A]` + `inline` match | generic/Ability | separate functions per ability, or an enum result | expected gap |
-| Trait parameters, classes extending a sealed trait | traits/Race, Profession | enum or struct values | expected gap |
-| Opaque type aliases | func/OpaqueTypes | single-field structs; refined aliases are not distinct types | confirmed gap |
-| Operators on opaque types (`+`, `-`) | func/OpaqueTypes | named methods | expected gap |
-| Reference identity (`a ne b`) | enums test | assert the original is unchanged | confirmed difference |
-| Map literal `Map(k -> v)` | enums test | `Map.new()` and `insert` | confirmed difference |
-| `toString` of an enum case | enums | derived `Show` prints `Race.Elf` | confirmed difference |
-| Hidden randomness | enums/DieRoll | a service every caller names in `needs` | confirmed difference |
-| Observing a failed `require` in a test | enums/DieRoll | not tested; trap observation needs FFI | confirmed gap |
-| `summon[Attackable[Int]]` | generic test | explicit call | to verify |
-| Implicit default `given` in tests | func test | explicit `provide` | difference |
-| `throw` | enums/Avatar | declared failure | confirmed difference |
-| `enum` / `trait` as package names | all | `enums`, `traits` | naming |
+Each row is a `// GAP:` comment in the code and a row in the README, one to one.
+
+| Scala 3 | `// GAP:` in | Blood form |
+|---|---|---|
+| Trait parameters, classes extending a sealed trait | `traits/Race.blood`, `traits/Profession.blood` | enum, with the parameters as functions |
+| Opaque type aliases | `func/OpaqueTypes.blood` | single-field structs |
+| Operators on user types | `func/OpaqueTypes.blood` (`plus`, `minus`) | named functions |
+| Match types | `generic/Ability.blood` | an enum of results, decided at run time |
+| `inline` with `inline match` | `generic/Ability.blood` | an ordinary function |
+| Testing that a `require` refuses | `enums/DieRoll.blood` | not tested; needs FFI |
+
+Differences that are not gaps, marked `// Scala:` or explained in a doc comment:
+`throw` → declared failure; `given` → service with a default layer, which tests
+must still `provide`; `copy` on a borrowed value → `..a.clone()`; `Profession.values`
+→ `@derive(std.Variants)`; derived `Show` prints `Race.Elf`; `a ne b` and
+`Map(k -> v)` have no equivalent that we found (absence not proven);
+`summon[Attackable[Int]].damaged(10, 3)` → `Attackable.damaged(n, 3)` with a typed `n`;
+`enum` and `trait` cannot be namespace names.
+
+## Remaining chapters (2026-12-31)
+
+`traits/`, `func/` and `generic/` are ported: 13 tests, all green on the first
+run, 19 of 19 in total. Confirmed along the way: a layer may be named `Default`;
+`type_mismatch` when a `Wisdom` struct is used as a `Strength`; `try f()` with an
+expected `Option<T>` turns a failure into `.None`; a trait function can be called
+as `Attackable.damaged(n, 3)`; `func` and `generic` are valid namespace names.
+`D11` and `D9` above are confirmed by this. `D13` (CI) is written but has not run:
+nothing has been pushed.

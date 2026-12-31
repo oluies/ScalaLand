@@ -29,6 +29,8 @@ pub layer DieRoll.Fixed: DieRoll {
 /// Scala: `DieRoll.roll(noDice)` with `require(noDice > 0, ...)`.
 /// `requires` is not allowed on a service operation, so the check
 /// sits in this function.
+// GAP: a test cannot observe a broken `requires` without the FFI
+// capability, so `DieRoll.roll(0)` is not tested.
 pub fn DieRoll.roll(noDice: i64) -> i64
     needs { DieRoll }
     requires noDice > 0

@@ -31,10 +31,10 @@ Blood test; the Blood name is the Scala name unless Blood forbids it.
 
 16. Avatar attacks Avatar via typeclass
 17. Avatar attacks bare Int via the Int Attackable instance
-18. summon retrieves the typeclass instance directly
+18. summon retrieves the typeclass instance directly (in Blood: `Attackable.damaged(n, 3)`)
 19. Ability.perform returns Int for Climb, Boolean for Fly
 
 Test 2's `a ne b` becomes an assertion that `a` is unchanged, since Blood has no
 reference identity. Tests 5, 10 and 11 assert compile-time properties. In Blood each keeps a runtime
-assertion and a comment showing the snippet the compiler rejects, with the
-diagnostic code it gives.
+assertion; tests 10 and 11 carry a comment naming the diagnostic the compiler gives
+(`non_exhaustive_match`, `type_mismatch`), both of which were tried.

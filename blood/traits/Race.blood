@@ -1,0 +1,38 @@
+namespace scalaland.traits
+
+/// Scala: `case class Stats`.
+@derive(Copy, Eq, Show)
+pub struct Stats { strength: i64, wisdom: i64, charisma: i64 }
+
+pub fn Stats.hitpoints(s: Stats) -> i64 { s.strength * 2 }
+
+pub fn Stats.forElf() -> Stats {
+    Stats { strength: 2, wisdom: 4, charisma: 4 }
+}
+
+pub fn Stats.forDwarf() -> Stats {
+    Stats { strength: 4, wisdom: 3, charisma: 2 }
+}
+
+/// Scala: `sealed trait Race(val raceName: String,
+/// val baseStats: Stats)` with `class Elf extends Race("Elf",
+/// Stats.forElf)`.
+// GAP: trait parameters and classes extending a sealed trait. Blood has
+// no inheritance, so the closed set is an enum and the two parameters
+// are functions that match on it.
+@derive(Copy, Eq, Show, std.Variants)
+pub enum Race { Elf, Dwarf }
+
+pub fn Race.raceName(r: Race) -> str {
+    match r {
+        .Elf => "Elf",
+        .Dwarf => "Dwarf",
+    }
+}
+
+pub fn Race.baseStats(r: Race) -> Stats {
+    match r {
+        .Elf => Stats.forElf(),
+        .Dwarf => Stats.forDwarf(),
+    }
+}

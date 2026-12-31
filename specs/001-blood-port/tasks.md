@@ -53,34 +53,34 @@ description: "Task list for the Blood port of the Scala 3 chapters"
 
 ### traits
 
-- [ ] T015 [US2] Write tests 7–10 in blood/traits/Avatar_tests.blood
-- [ ] T016 [P] [US2] Port Stats and Race in blood/traits/Race.blood
-- [ ] T017 [P] [US2] Port Profession in blood/traits/Profession.blood
-- [ ] T018 [US2] Port Avatar with attackDamage in blood/traits/Avatar.blood and get the chapter green
+- [x] T015 [US2] Write tests 7–10 in blood/traits/Avatar_tests.blood
+- [x] T016 [P] [US2] Port Stats and Race in blood/traits/Race.blood
+- [x] T017 [P] [US2] Port Profession in blood/traits/Profession.blood
+- [x] T018 [US2] Port Avatar with attackDamage in blood/traits/Avatar.blood and get the chapter green
 
 ### func
 
-- [ ] T019 [US2] Write tests 11–15 in blood/func/Avatar_tests.blood
-- [ ] T020 [US2] Port Strength, Wisdom, Charisma and Hitpoints as distinct types in blood/func/OpaqueTypes.blood
-- [ ] T021 [US2] Port the BattleSystem service with its default and Brutal layers, and Avatar with attack and fresh, in blood/func/Avatar.blood, and get the chapter green
+- [x] T019 [US2] Write tests 11–15 in blood/func/Avatar_tests.blood
+- [x] T020 [US2] Port Strength, Wisdom, Charisma and Hitpoints as distinct types in blood/func/OpaqueTypes.blood
+- [x] T021 [US2] Port the BattleSystem service with its default and Brutal layers, and Avatar with attack and fresh, in blood/func/Avatar.blood, and get the chapter green
 
 ### generic
 
-- [ ] T022 [US2] Write tests 16–19 in blood/generic/Avatar_tests.blood
-- [ ] T023 [P] [US2] Port Ability and perform in blood/generic/Ability.blood, as the nearest honest form
-- [ ] T024 [P] [US2] Port the Attackable trait and its integer instance in blood/generic/Attackable.blood
-- [ ] T025 [US2] Port Avatar, its Attackable instance and the generic attack in blood/generic/Avatar.blood and get the chapter green
+- [x] T022 [US2] Write tests 16–19 in blood/generic/Avatar_tests.blood
+- [x] T023 [P] [US2] Port Ability and perform in blood/generic/Ability.blood, as the nearest honest form
+- [x] T024 [P] [US2] Port the Attackable trait and its integer instance in blood/generic/Attackable.blood
+- [x] T025 [US2] Port Avatar, its Attackable instance and the generic attack in blood/generic/Avatar.blood and get the chapter green
 
 **Checkpoint**: 19 of 19.
 
 ## Phase 5: User Story 3 - what did not translate (Priority: P3)
 
-- [ ] T026 [US3] Go through blood/ and make every deviation carry `// Scala: ...` and every gap `// GAP: ...`, matching the gap table in specs/001-blood-port/research.md one to one
-- [ ] T027 [US3] Add a "Blood" section to README.md: one Scala 3 / Blood side-by-side example, the namespace mapping, how to run the tests, the gap list
+- [x] T026 [US3] Go through blood/ and make every deviation carry `// Scala: ...` and every gap `// GAP: ...`, matching the gap table in specs/001-blood-port/research.md one to one
+- [x] T027 [US3] Add a "Blood" section to README.md: one Scala 3 / Blood side-by-side example, the namespace mapping, how to run the tests, the gap list
 
 ## Phase 6: User Story 4 - CI (Priority: P3)
 
-- [ ] T028 [US4] Add .github/workflows/blood.yml: path filter on blood/**, install the recorded Blood version with checksum verification, run `blood check`, `blood lint`, `blood test`
+- [x] T028 [US4] Add .github/workflows/blood.yml: path filter on blood/**, install the recorded Blood version with checksum verification, run `blood check`, `blood lint`, `blood test`
 - [ ] T029 [US4] Confirm that no existing workflow file, build.sbt, project/ or src/ file changed (`git diff --stat master`), and that `sbt test` still reports 37 green
 
 ## Phase 7: Polish
@@ -88,6 +88,12 @@ description: "Task list for the Blood port of the Scala 3 chapters"
 - [ ] T030 [P] Run the tests twice and time them against SC-005 and SC-006; note the figures in specs/001-blood-port/quickstart.md
 - [ ] T031 Check specs/001-blood-port/quickstart.md by following it from a clean shell
 - [ ] T032 Re-sync BLOODLAND_PLAN.md with the finished state
+
+## Status (2026-12-31)
+
+- T001–T028 done. 19 of 19 tests green; `blood check` and `blood lint` clean.
+- T028: `.github/workflows/blood.yml` is written but has never run, because nothing is pushed.
+- T029–T032 open: the Scala side has not been re-run with `sbt test` in this session (no Scala file changed), the quickstart has not been followed from a clean shell, and timings are not recorded.
 
 ## Dependencies & Execution Order
 

@@ -1,13 +1,10 @@
 namespace scalaland.enums
 
 /// Scala: `enum Profession`.
-@derive(Copy, Eq, Show)
+/// `std.Variants` gives `Profession.values()`, which Scala gives
+/// every enum.
+@derive(Copy, Eq, Show, std.Variants)
 pub enum Profession { Thief, Warrior, Wizard }
-
-/// Scala: `Profession.values`.
-pub fn Profession.values() -> Vec<Profession> {
-    [.Thief, .Warrior, .Wizard]
-}
 
 pub fn Profession.climb(p: Profession, strength: i64) -> i64
     needs { DieRoll }
