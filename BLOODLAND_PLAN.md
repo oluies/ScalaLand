@@ -1,0 +1,59 @@
+# BloodLand: ScalaLand in Blood, with a Kindle book in Swedish, English and Ukrainian
+
+## Assumptions to confirm or veto
+
+- **Which Blood:** [anomalyco/blood](https://github.com/anomalyco/blood) v0.0.28 ([blood-lang.org](https://blood-lang.org)), not the unrelated [jkindrix/blood](https://github.com/jkindrix/blood).
+- **Follow the RustLand precedent:** code in its own place, prose as a standalone volume in `../ScalaBook` (`bloodland.xml`, `chap/blood/`, `po-blood/`, `po4a-blood.cfg`), written in Swedish and translated with po4a.
+- **Where the code lives:** a `blood/` directory in ScalaLand, so Scala 3 and Blood sit side by side. RustLand got its own repo; say so if you want a `BloodLand` repo instead.
+- **Code scope:** the four `scalaland_scala3_*` packages (enum, trait, func, generic) and their smoke tests first. The book chapters then decide what more code is needed.
+- **Authors:** Anthony Lundberg, Örjan Lundberg, Olle Kullberg, in that order, in the DocBook `<info>`, the EPUB metadata and the title page of all three languages.
+- **Languages:** sv is the source, en and uk are translations. No German for this volume.
+- **Kindle:** one EPUB 3 per language, uploaded to KDP by you. I build and validate the files; I don't publish.
+- **Risk:** Blood is pre-alpha with no backward compatibility, and I have only read its guides. Nothing below is verified until the spike passes.
+
+## Phase 1: Spec Kit
+
+- Run `specify init --here --integration claude --force` in ScalaLand and check it leaves `.claude/skills/docbook` alone.
+- Constitution: stay as close to the Scala 3 source as Blood allows, one Blood test per ScalaTest case, name every gap instead of faking it, every listing in the book compiles.
+- Two features, specified, planned and tasked on Fable: `blood-port` (code) and `bloodland-book` (volume, translations, EPUB).
+
+## Phase 2: spike, code and one chapter
+
+- Install Blood pinned to 0.0.28 (I ask before running its installer), port `scalaland_scala3_enum`, get `blood test` green.
+- Write the matching Swedish chapter. As with RustLand's phase 0, this shows whether the book's chapter order survives or ownership has to come early.
+- Update both specs with what the spike finds before going on.
+
+## Phase 3: the rest of the code
+
+- trait, func, generic, each with a `*_tests.blood` mirroring its smoke test, plus a CI job running `blood check`, `blood lint` and `blood test`.
+
+## Phase 4: the Swedish volume
+
+- Chapter list decided after the spike, reusing RustLand's outline where Blood behaves the same way and its gates (`check-ids.py`, a `check-blood-volume.sh`).
+- A gate that extracts every `programlisting` and compiles it against the pinned Blood version.
+
+## Phase 5: English and Ukrainian
+
+- po4a into `po-blood/{en,uk}.po` with the existing `translate.py` and glossary, extended with Blood terms. `po-restore-code.py` keeps code listings identical across languages.
+
+## Phase 6: Kindle
+
+- DocBook to EPUB 3 per language, with cover, metadata, `xml:lang` and a navigation document, validated with epubcheck and looked at in Kindle Previewer.
+- To install: epubcheck and Kindle Previewer. To verify: the DocBook epub3 stylesheets are present, code listings wrap acceptably on a narrow screen, and KDP accepts Ukrainian as a book language.
+
+## Mappings to verify in the spike
+
+- `enum` with methods and `match` → `enum`, `fn Race.f`, exhaustive `match`.
+- `case class` and `copy(...)` → `struct` and `T { field, ..old }`; `toString` → a `Show` impl.
+- `throw DeathException` and `require` → `fails { Death }`, or `requires` clauses.
+- `given` / `using BattleSystem` → `service` + `layer` + `provide`. This is the closest match in the port.
+- `DieRoll` on `math.random` → `needs` on a random service, seeded in tests.
+- `opaque type Strength = Int` → `type Strength = u64 where ...` if nominal, otherwise single-field structs.
+- `Attackable[A]` with given instances → `trait` + `impl`. I have not seen this syntax yet.
+- Trait parameters and `sealed trait` + classes → enum or struct values, since Blood has no inheritance.
+
+## Known gaps
+
+- Match types with `inline` (`Ability.perform`) probably have no equivalent. Port as separate functions and say so in the book.
+- Namespaces named `enum` or `trait` likely collide with keywords.
+- `Int` becomes `i64` or `u64`, and subtraction that relied on `.max(0)` needs care with unsigned types.
