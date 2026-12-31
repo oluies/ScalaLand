@@ -2,7 +2,7 @@
 
 ## Assumptions to confirm or veto
 
-- **Which Blood:** [anomalyco/blood](https://github.com/anomalyco/blood) v0.0.28 ([blood-lang.org](https://blood-lang.org)), not the unrelated [jkindrix/blood](https://github.com/jkindrix/blood).
+- **Which Blood:** [anomalyco/blood](https://github.com/anomalyco/blood) ([blood-lang.org](https://blood-lang.org)), not the unrelated [jkindrix/blood](https://github.com/jkindrix/blood). Use the latest release at install time (v0.0.28 today), record that version in the project, and move forward with `blood update` and `blood rewrite --to`.
 - **Follow the RustLand precedent:** code in its own place, prose as a standalone volume in `../ScalaBook` (`bloodland.xml`, `chap/blood/`, `po-blood/`, `po4a-blood.cfg`), written in Swedish and translated with po4a.
 - **Where the code lives:** a `blood/` directory in ScalaLand, so Scala 3 and Blood sit side by side. RustLand got its own repo; say so if you want a `BloodLand` repo instead.
 - **Code scope:** the four `scalaland_scala3_*` packages (enum, trait, func, generic) and their smoke tests first. The book chapters then decide what more code is needed.
@@ -19,7 +19,7 @@
 
 ## Phase 2: spike, code and one chapter
 
-- Install Blood pinned to 0.0.28 (I ask before running its installer), port `scalaland_scala3_enum`, get `blood test` green.
+- Install the latest Blood release (I ask before running its installer), port `scalaland_scala3_enum`, get `blood test` green.
 - Write the matching Swedish chapter. As with RustLand's phase 0, this shows whether the book's chapter order survives or ownership has to come early.
 - Update both specs with what the spike finds before going on.
 
