@@ -3,7 +3,7 @@
 ## Assumptions to confirm or veto
 
 - **Which Blood:** [anomalyco/blood](https://github.com/anomalyco/blood) ([blood-lang.org](https://blood-lang.org)), not the unrelated [jkindrix/blood](https://github.com/jkindrix/blood). Use the latest release at install time (v0.0.28 today), record that version in the project, and move forward with `blood update` and `blood rewrite --to`.
-- **Follow the RustLand precedent:** code in its own place, prose as a standalone volume in `../ScalaBook` (`bloodland.xml`, `chap/blood/`, `po-blood/`, `po4a-blood.cfg`), written in Swedish and translated with po4a.
+- **Follow the RustLand precedent:** code in its own place, prose as a standalone volume in `../ScalaBook` (`bloodland.adoc`, `chap/blood/`, `po-blood/`, `po4a-blood.cfg`; it began as `bloodland.xml`), written in Swedish and translated with po4a.
 - **Where the code lives:** a `blood/` directory in ScalaLand, so Scala 3 and Blood sit side by side. RustLand got its own repo; say so if you want a `BloodLand` repo instead.
 - **Code scope:** the four `scalaland_scala3_*` packages (enum, trait, func, generic) and their smoke tests first. The book chapters then decide what more code is needed.
 - **Authors:** Anthony Lundberg, Örjan Lundberg, Olle Kullberg, in that order, in the DocBook `<info>`, the EPUB metadata and the title page of all three languages.
@@ -52,6 +52,8 @@
 - Phase 5 done as machine translation: English and Ukrainian were translated on this machine with a local model (the authors chose Ollama), and nobody has read them yet.
 - Phase 6 partly done: all three EPUBs build and pass epubcheck. The upload checklist is written (`../ScalaBook-bloodland/BLOODLAND_PLAN.md`). Not done: covers and a look in Kindle Previewer.
 - Open for the authors: a read of each edition, and how the Ukrainian edition is distributed (see Known gaps), which has to be answered before anything Ukrainian is published.
+
+- 2027-01-01: the volume's source was converted from DocBook to AsciiDoc. asciidoctor generates the DocBook that translation, gates and the EPUB build use. Everything built from it is unchanged.
 
 ## Mappings (see research.md for which are confirmed)
 

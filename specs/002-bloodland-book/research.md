@@ -7,6 +7,13 @@ Looked at on 2026-12-31 in `../ScalaBook` (branch `docbook-5.2`): `RUSTLAND_PLAN
 
 ## Decisions
 
+### R0. Source format (2027-01-01)
+
+- **Decision**: the volume's source is AsciiDoc. asciidoctor generates DocBook 5, and a small script (`scripts/book/adoc2docbook.py`) renames a few elements so that the catalogues, gates, XSL and epubcheck run unchanged.
+- **Rationale**: the authors want to write in plain text, and AsciiDoc is the plain-text form publishers such as O'Reilly accept alongside DocBook; it has the cross-references and labelled anchors this volume uses.
+- **Checked**: the DocBook generated from the converted source was compared with the old source: 109 of 109 listings and output blocks identical, 233 of 233 paragraphs and titles identical, same ids, labels and cross-references; the three EPUBs have the same text and metadata as before. No translation was redone.
+- **Cost**: AsciiDoc has one kind of inline code, so `<command>`, `<filename>` and `<computeroutput>` became `<code>`. Inline code containing `->`, `=>` or `...` must be written as `` `+...+` ``.
+
 ### R1. Where the volume lives
 
 - **Decision**: in `../ScalaBook`, as a third root next to the Scala book and RustLand.

@@ -101,6 +101,12 @@ description: "Task list for the BloodLand book volume"
 - The listing gate needs `SCALALAND_DIR` pointing at a checkout that has `blood/`. That code is on `session/brazen-dunlin-42l7` only, so the book branch cannot merge before this one.
 - Existing ScalaBook files changed, besides `.gitignore`: `scripts/book/check-ids.py` gained `bloodland.xml` in its list of roots, and `scripts/translate.py` gained three environment variables. With none of them set it reads the Scala book's catalogue as before; the one change that reaches every volume is rule 1 of its prompt, which now says "identifiers" instead of "Scala identifiers".
 
+## 2027-01-01: the source is AsciiDoc
+
+- The volume was converted from DocBook to AsciiDoc (ScalaBook pull request 4). Task texts above that name `.xml` chapter files describe the work as it was done; the files are now `.adoc` with the same base names, and `bloodland.xml` is `bloodland.adoc`.
+- `scripts/book/check-ids.py` is back to its original state; the volume's gate passes its own roots.
+- New: `scripts/book/adoc2docbook.py` and `scripts/preview-bloodland.sh`.
+
 ## Dependencies & Execution Order
 
 - Feature 001 US1 → Setup and Foundational here → US1 → T011 → US2 → US3 → US4.
