@@ -1,6 +1,7 @@
 <!--
 Sync Impact Report
 Version change: 1.0.0 → 1.1.0 → 1.1.1 (patch: the publishing gate is per edition)
+  → 1.2.0 (2027-01-01: the volume's source format is AsciiDoc, not DocBook)
 Modified principles: II (adds the test rule for code with no Scala original)
 Modified sections: Workflow and Quality Gates (gates scoped per repository and per
   stage, merge order stated); Technology and Scope Constraints (names feature 003)
@@ -88,10 +89,12 @@ changed by BloodLand work, apart from adding a separate Blood CI job.
 
 - Language: Blood from `anomalyco/blood`, not the unrelated `jkindrix/blood`.
 - Code lives under `blood/` in this repository. Prose lives in `../ScalaBook` as a
-  standalone volume (`bloodland.xml`, `chap/blood/`, `po-blood/`, `po4a-blood.cfg`),
+  standalone volume (`bloodland.adoc`, `chap/blood/`, `po-blood/`, `po4a-blood.cfg`),
   following the RustLand volume.
-- Book format: DocBook 5.2, built to EPUB 3 per language and validated with
-  epubcheck. Publishing to KDP is done by the authors by hand.
+- Book format: the volume is written in AsciiDoc. asciidoctor turns it into
+  DocBook 5.2, which is what the translation catalogues, the gates and the EPUB
+  build work on; nobody edits the generated DocBook. Built to EPUB 3 per language
+  and validated with epubcheck. Publishing to KDP is done by the authors by hand.
 - Code scope starts with `scalaland_scala3_enum`, `_trait`, `_func` and `_generic`
   (feature 001). Blood code the book needs beyond those four packages belongs to
   feature 003, not to 001.
@@ -127,4 +130,4 @@ removed or redefined principle, MINOR for a new principle or section, PATCH for
 wording. Every plan's Constitution Check MUST list the eight principles and state
 pass or justified exception for each.
 
-**Version**: 1.1.1 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
+**Version**: 1.2.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2027-01-01
